@@ -1,7 +1,25 @@
 ---
-title: "06_analysis_2"
+title: "06_heatmap_and_clustering"
 format:
   html:
     embed-resources: true
 editor: visual
 ---
+
+```{r}
+#| message: false
+#| warning: false
+
+library("tidyverse")
+library("here")
+
+data_dir <- here("data")
+
+augment_df <- readr::read_tsv(
+  file = file.path(
+    data_dir,
+    "03_dat_aug.tsv.gz"
+  ),
+  show_col_types = FALSE
+)
+```
