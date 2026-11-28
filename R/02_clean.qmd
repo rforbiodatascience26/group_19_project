@@ -55,9 +55,12 @@ clean_df <- raw_df |>
 
 clean_gtf <- raw_gtf |>
   filter(feature == "exon") |>
-  mutate(gene_id = str_extract(attr,
-                               '(?<=gene_id ")[^"]+'))
-
+  mutate(attr = str_remove_all(attr,
+                               '"'),
+         gene_id = str_extract(attr,
+                               '(?<=gene_id )[^;]+'),
+         transcript_id = str_extract(attr,
+                                     '(?<=transcript_id )[^;]+'))
 
 sample_map_clean <- sample_map_raw |> 
   select(

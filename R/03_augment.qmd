@@ -13,6 +13,7 @@ editor: visual
 #| warning: false
 library("tidyverse")
 library("here")
+library("dplyr")
 ```
 
 ### Load data
@@ -36,33 +37,17 @@ sample_map_clean <- readr::read_tsv(file = file.path(data_dir,
                               show_col_types = FALSE)
 
 gtf_clean <- readr::read_tsv(file = file.path(data_dir,
-                                               "02_sample_map_clean.tsv.gz"),
+                                               "02_gtf_clean.tsv.gz"),
                               col_names = TRUE,
                               show_col_types = FALSE)
 ```
 
 #### Augment GTF
 
-CLEAN THIS TEXT UP CHARLOTTE *the regex in mutate() allows us to extract the gene ID group exons by gene ID and arrange it so it's sorted (necessary for next step) mutate the dataframe by collecting the gene lengths this is done by finding "start" and "end" for each the gtf contains multiple isoforms and they can have overlapping transcripts, so we have to account for this and not sum the overlapping bases so we make a union of sorts the data frame gets an extra column that contains TRUE/FALSE values (what we get from: start\>lag(...)) overlaps will return false, which helps us keep track of overlaps. default is set to -inf so the new_block is always created then take the cumsum() of the block and group it by geneid, chr etc... then use summarise() to create new columns with block start and end drop the groups from previous step here then use mutate again to find the block length for each start/end and take the sum of these to find the gene length. phew*
+From the GTF file, calculate the difference between the exon start and end for each gene. There are multiple exons and they will at times overlap due to isoforms. The simplest approach is to take the union of the exons/gene lengths and use this to calculate TPM.
 
 ```{r}
-exons <- readr::read_tsv(gtf_path,
-  comment = "#",
-  col_names = c("chr",
-                "source",
-                "feature",
-                "start",
-                "end",
-                "score",
-                "strand",
-                "frame",
-                "attr"),
-  col_types = "cccddcccc") |>
-  filter(feature == "exon") |>
-  mutate(gene_id = str_extract(attr,
-                               '(?<=gene_id ")[^"]+'))
-
-gene_lengths <- exons |>
+gene_lengths <- gtf_clean |>
   arrange(gene_id,
           chr,
           strand,
@@ -83,9 +68,7 @@ gene_lengths <- exons |>
     .groups = "drop") |>
   mutate(block_length = block_end - block_start + 1) |>
   group_by(gene_id) |>
-  summarise(gene_length = sum(block_length),
-            .groups = "drop")
-
+  summarise(gene_length = sum(block_length))
 ```
 
 #### Construct metadata
@@ -104,6 +87,12 @@ meta_df <- sample_map_clean |>
 augment_df <- clean_df |> 
   left_join(meta_df,
             by = join_by(sample_id))
+```
+
+```{r}
+augment_df <- augment_df |>
+  left_join(gene_lengths,
+            by = join_by(gene_id))
 ```
 
 #### Select subset of genes to perform analysis on
