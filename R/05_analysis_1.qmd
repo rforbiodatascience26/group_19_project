@@ -33,7 +33,7 @@ From the prior descriptive analysis we are now aware that we are working with a 
 
 ### DEA stratified on vital status
 
-We convert the condition (vital status) to a binary vector and then group the dataframe by gene_names, obtaining tibbles with paired expression values and vital status of the source per gene. We remove observations with a vital status of "Unknown".
+We convert the condition (vital status) to a binary vector and then group the data frame by gene_names, obtaining tibbles with paired expression values and vital status of the source per gene. We remove observations with a vital status of "Unknown".
 
 ```{r}
 vital_df <- augment_df |>
