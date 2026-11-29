@@ -16,6 +16,7 @@ library(tidyverse)
 library(here) 
 library(broom) 
 library(ggrepel)
+library(patchwork)
 ```
 
 ```{r}
@@ -29,7 +30,7 @@ augment_df <- readr::read_tsv(file = file.path(data_dir,
 
 #### PCA analysis to investigate potential confounder
 
-It seems that sex may be a confounder. We explore this further by doing a visualization of the PCA modelled data, and investigate whether any sex based clusters surface. We use the 1000 most variable genes.
+From the prior analysis, we observed how adjusting for sex in the linear model affected the analysis results by altering the significance of certain genes. This may indicate that sex is a confounder. To further explore this we want to investigate whether any variance based clusters surface from visualizing the gene expression using a PCA model. This would be another strong indicator of sex potentially affecting the DEA, and being an important parameter we wish to account for, when concluding what genes are significantly differentially expressed due to the condition and NOT as biological baseline difference due to sex. In order to enhance the strength of visualization, we use the 1000 most variable genes, as these are the most likely candidates for creating the underlying class patterns and prevent interference from noisy genes of low information.
 
 ```{r}
 top1000_var <- augment_df |> 
@@ -61,7 +62,7 @@ pca <- prcomp(t(augment_df_wider),
 
 var_explained <- (pca$sdev^2) / sum(pca$sdev^2)
 
-pca$x |>
+pca_12_plot <- pca$x |>
   as.data.frame() |> 
   rownames_to_column(var = "sample_id") |> 
   select(sample_id, PC1, PC2) |> 
@@ -74,7 +75,40 @@ pca$x |>
        x = sprintf("PC1 (%.1f%%)", var_explained[1] * 100),
        y = sprintf("PC2 (%.1f%%)", var_explained[2] * 100),
        color = "Sex") +
+  scale_color_manual(values = c("male" = "steelblue",
+                               "female" = "maroon")) +
   theme_minimal(base_size = 12)
+
+pca_34_plot <- pca$x |>
+  as.data.frame() |> 
+  rownames_to_column(var = "sample_id") |> 
+  select(sample_id, PC3, PC4) |> 
+  ggplot(mapping = aes(x = PC3,
+                       y = PC4,
+                       color = pca_meta$sex_at_birth)) +
+  geom_point(size = 2.5, alpha = 0.8) +
+  labs(x = sprintf("PC3 (%.1f%%)", var_explained[3] * 100),
+       y = sprintf("PC4 (%.1f%%)", var_explained[4] * 100),
+       color = "Sex") +
+  scale_color_manual(values = c("male" = "steelblue",
+                               "female" = "maroon")) +
+  theme_minimal(base_size = 12)
+
+pca_12_plot + pca_34_plot +
+  plot_layout(guides = "collect",
+              axes = "collect")
 ```
 
-No clear clusters appear in the latent space visualization of the two principle components with largest variance explained when samples are stratified by sex. It could be that these are captured within lower-order components, however that also means a lower variance effect, and it most likely not being a confounder. There could still be non-linear relationships that this linear projection cannot capture.
+No clear sex based clusters appear in the latent space visualization of the four components with largest variance explained. It could be that these are captured within even lower-order components, however it could also indicate that sex affects the variance in the gene expression to a very small degree and therefore is not an effective confounder. There could still be non-linear relationships that this linear projection cannot capture.
+
+```{r}
+#| echo: false
+
+ggsave(
+  file.path(results_dir, "07_pca_sex_plot.png"),
+  plot = volcano_plot,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+```

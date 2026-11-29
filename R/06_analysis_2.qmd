@@ -9,7 +9,6 @@ editor: visual
 ### Load environment
 
 ```{r}
-
 #| message: false 
 #| warning: false  
 
@@ -134,6 +133,26 @@ volcano_plot <- model_eln_df |>
 volcano_plot
 ```
 
+```{r}
+#| echo: false
+
+ggsave(
+  file.path(results_dir, "06_eln_forest_plot.png"),
+  plot = forest_plot,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+
+ggsave(
+  file.path(results_dir, "06_eln_volcano_plot.png"),
+  plot = volcano_plot,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+```
+
 ### Multivariate linear model to adjust for confounders
 
 We test whether the top 5 significant genes found in the ELN risk classification analysis remain significant after adjusting for sex. The adjustment is obtained by the addition of linear terms based on these variables.
@@ -194,19 +213,6 @@ eln_top5_sig <- model_eln_df |>
 
 cat("Gene remained significant after adjusting for confounder:\n")
 eln_top5_sig == eln_conf_top5_sig
-
-#| message: false
-#| warning: false
-library("tidyverse")
-library("here")
-data_dir <- here("data")
-augment_df <- readr::read_tsv(
-  file = file.path(
-    data_dir,
-    "03_dat_aug.tsv.gz"
-  ),
-  show_col_types = FALSE
-)
 ```
 
 ```{r}

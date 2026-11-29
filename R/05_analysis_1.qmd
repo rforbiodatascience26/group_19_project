@@ -138,3 +138,23 @@ volcano_plot <- model_vital_df |>
 
 volcano_plot
 ```
+
+```{r}
+#| echo: false
+
+ggsave(
+  file.path(results_dir, "05_vital_forest_plot.png"),
+  plot = forest_plot,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+
+ggsave(
+  file.path(results_dir, "05_vital_volcano_plot.png"),
+  plot = volcano_plot,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+```
