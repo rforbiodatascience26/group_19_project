@@ -15,8 +15,14 @@ Test if required packages is installed
 required_packages <- c("tidyverse", 
                        "TCGAbiolinks", 
                        "quarto",
+                       "here",
+                       "dplyr",
+                       "readr",
+                       "stringr",
                        "table1",
-                       "ggrepel")
+                       "broom",
+                       "ggrepel",
+                       "patchwork")
 
 missing_packages <- required_packages[
   !required_packages %in% installed.packages()[, 
