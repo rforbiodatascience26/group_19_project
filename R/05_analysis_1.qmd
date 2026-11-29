@@ -11,21 +11,21 @@ editor: visual
 ```{r}
 #| message: false
 #| warning: false
-
-library(tidyverse)
-library(here)
-library(broom)
-library(ggrepel)
+library("tidyverse")
+library("here")
+library("broom")
+library("ggrepel")
+library("readr")
 ```
 
 ```{r}
 data_dir <- here("data")
 results_dir <- here("results")
 
-augment_df <- readr::read_tsv(file = file.path(data_dir,
-                                                "03_dat_aug.tsv.gz"),
-                              col_names = TRUE,
-                              show_col_types = FALSE)
+augment_df <- read_tsv(file = file.path(data_dir, 
+                                        "03_dat_aug.tsv.gz"), 
+                       col_names = TRUE, 
+                       show_col_types = FALSE)
 ```
 
 ## Manual differential expression analysis
@@ -64,20 +64,31 @@ We extract the statistics of interest and apply an FDR correction for the adjust
 model_vital_df <- model_nest_df |> 
   unnest(model_object_tidy) |> 
   filter(term != "(Intercept)") |> 
-  select(gene_name, p.value, estimate, conf.low, conf.high) |> 
+  select(gene_name, 
+         p.value, 
+         estimate, 
+         conf.low, 
+         conf.high) |> 
   ungroup() |> 
   mutate(
-    p.adj = p.adjust(p = p.value, method = "fdr"),
-    significant = p.adj < 0.05
-  )
+    p.adj = p.adjust(p = p.value, 
+                     method = "fdr"),
+    significant = p.adj < 0.05)
 ```
 
 We show the top 10 most significantly differentially expressed genes between the two groups based on the FDR adjusted p-value (q-value):
 
 ```{r}
-slice_min(model_vital_df, p.adj, n=10, 
+slice_min(model_vital_df, 
+          p.adj, 
+          n=10, 
           with_ties = FALSE) |> 
-  select(gene_name, p.adj, estimate, conf.low, conf.high, significant)
+  select(gene_name, 
+         p.adj, 
+         estimate, 
+         conf.low, 
+         conf.high, 
+         significant)
 ```
 
 We observe both up- and downregulated genes, however all are insignificant on the defined alpha-level of 5%. This indicates that on a gene level the expression profiles across the two conditions, given our dataset, are very similar, and no clear transcriptomic differences surface from this We further explore the results in the following.
@@ -86,8 +97,10 @@ We observe both up- and downregulated genes, however all are insignificant on th
 
 ```{r}
 forest_plot <- model_vital_df |>
-  slice_min(p.adj, n = 15) |>
-  mutate(gene_name = fct_reorder(gene_name, estimate)) |>
+  slice_min(p.adj, 
+            n = 15) |>
+  mutate(gene_name = fct_reorder(gene_name, 
+                                 estimate)) |>
   ggplot(aes(x = estimate, 
              y = gene_name,
              color = p.adj)) +
@@ -145,7 +158,9 @@ volcano_plot
 ```{r}
 pval_dist_plot <- model_vital_df |>
   ggplot(aes(x = p.value)) +
-  geom_histogram(bins = 30, fill = "steelblue", color = "white") +
+  geom_histogram(bins = 30, 
+                 fill = "steelblue", 
+                 color = "white") +
   labs(title = "Distribution of raw p-values",
     x = "Raw p-value",
     y = "Number of genes") +
@@ -157,19 +172,22 @@ Plotting the distribution of the raw p-values indicate whether we may have obtai
 ```{r}
 #| echo: false
 
-ggsave(file.path(results_dir, "05_vital_forest_plot.png"),
+ggsave(file.path(results_dir, 
+                 "05_vital_forest_plot.png"),
        plot = forest_plot,
        width = 8,
        height = 6,
        dpi = 300)
 
-ggsave(file.path(results_dir, "05_vital_volcano_plot.png"),
+ggsave(file.path(results_dir, 
+                 "05_vital_volcano_plot.png"),
        plot = volcano_plot,
        width = 8,
        height = 6,
        dpi = 300)
 
-ggsave(file.path(results_dir, "05_pval_dist_plot.png"),
+ggsave(file.path(results_dir, 
+                 "05_pval_dist_plot.png"),
        plot = pval_dist_plot,
        width = 8,
        height = 6,

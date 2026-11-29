@@ -14,6 +14,7 @@ editor: visual
 library("here")
 library("tidyverse")
 library("table1")
+library("readr")
 ```
 
 ## Load data
@@ -22,10 +23,10 @@ library("table1")
 data_dir <- here("data")
 results_dir <- here("results")
 
-describe_df <- readr::read_tsv(file = file.path(data_dir,
-                                                "03_dat_aug.tsv.gz"),
-                               col_names = TRUE,
-                               show_col_types = FALSE)
+describe_df <- read_tsv(file = file.path(data_dir, 
+                                         "03_dat_aug.tsv.gz"), 
+                        col_names = TRUE, 
+                        show_col_types = FALSE)
 ```
 
 ### Workaround for age_at_diagnosis
@@ -83,7 +84,7 @@ describe_df |>
 ```
 
 ```{r}
-plot_1 <- describe_df |> 
+age_groups <- describe_df |> 
   distinct(sample_id, 
            .keep_all = TRUE) |>
   mutate(Age_group = cut(
@@ -106,15 +107,14 @@ plot_1 <- describe_df |>
         panel.grid.major.x = element_blank(),
         axis.text.x = element_text(vjust = 5))
 
-plot_1
+age_groups
 
-ggsave(
-  file.path(results_dir, "03_key_plot_1.png"),
-  plot = plot_1,
-  width = 8,
-  height = 6,
-  dpi = 300
-)
+ggsave(file.path(results_dir, 
+                 "03_age_groups.png"), 
+       plot = age_groups, 
+       width = 8, 
+       height = 6, 
+       dpi = 300)
 ```
 
 ```{r}

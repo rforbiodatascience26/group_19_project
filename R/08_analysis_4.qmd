@@ -8,21 +8,22 @@ editor: visual
 
 ## Unsupervised clustering analysis
 
+### Load environment
+
 ```{r}
 #| message: false
 #| warning: false
 library("tidyverse")
 library("here")
+library("readr")
+```
 
+```{r}
 data_dir <- here("data")
 
-augment_df <- readr::read_tsv(
-  file = file.path(
-    data_dir,
-    "03_dat_aug.tsv.gz"
-  ),
-  show_col_types = FALSE
-)
+augment_df <- read_tsv(file = file.path(data_dir, 
+                                        "03_dat_aug.tsv.gz"), 
+                       show_col_types = FALSE)
 ```
 
 ## Select most variable genes
@@ -32,14 +33,11 @@ We need to reduce the complexity of the dataset before clustering. If we include
 ```{r}
 top25_var <- augment_df |>
   group_by(gene_name) |>
-  summarise(
-    gene_var = var(log2_tpm)
-  ) |>
-  slice_max(
-    gene_var,
-    n = 25
-  ) |>
+  summarise(gene_var = var(log2_tpm)) |>
+  slice_max(gene_var, 
+            n = 25) |>
   pull(gene_name)
+
 top25_var
 ```
 
@@ -47,14 +45,10 @@ top25_var
 
 ```{r}
 heatmap_df <- augment_df |>
-  filter(
-    gene_name %in% top25_var
-  ) |>
-  select(
-    sample_id,
-    gene_name,
-    log2_tpm
-  )
+  filter(gene_name %in% top25_var) |>
+  select(sample_id, 
+         gene_name, 
+         log2_tpm)
 ```
 
 ## Creating the heatmap
@@ -64,36 +58,25 @@ Before running clustering, we want to see whether any obvious patterns already e
 ```{r}
 heatmap_plot <- ggplot(
   heatmap_df,
-  aes(
-    x = sample_id,
-    y = gene_name,
-    fill = log2_tpm
-  )
-) +
+  aes(x = sample_id, 
+      y = gene_name, 
+      fill = log2_tpm)) +
   geom_tile() +
   scale_fill_viridis_c() +
-  labs(
-    title = "Expression heatmap of the 25 most variable genes",
-    subtitle = "BeatAML1.0-COHORT",
-    x = "Samples",
-    y = "Genes",
-    fill = "log2 TPM"
-  ) +
+  labs(title = "Expression heatmap of the 25 most variable genes", 
+       subtitle = "BeatAML1.0-COHORT", 
+       x = "Samples", 
+       y = "Genes", 
+       fill = "log2 TPM") +
   theme_minimal() +
-  theme(
-    axis.text.x = element_blank(),
-    axis.ticks.x = element_blank()
-  )
+  theme(axis.text.x = element_blank(), 
+        axis.ticks.x = element_blank())
 
-ggsave(
-  filename = here(
-    "results",
-    "08_heatmap.png"
-  ),
-  plot = heatmap_plot,
-  width = 10,
-  height = 6
-)
+ggsave(filename = here("results", 
+                       "08_heatmap.png"), 
+       plot = heatmap_plot, 
+       width = 10, 
+       height = 6)
 
 heatmap_plot
 ```
@@ -104,18 +87,12 @@ The heatmap revealed substantial variation in gene expression across AML samples
 
 ```{r}
 cluster_df <- heatmap_df |>
-  group_by(
-    sample_id,
-    gene_name
-  ) |>
-  summarise(
-    log2_tpm = mean(log2_tpm),
-    .groups = "drop"
-  ) |>
-  pivot_wider(
-    names_from = gene_name,
-    values_from = log2_tpm
-  )
+  group_by(sample_id, 
+           gene_name) |>
+  summarise(log2_tpm = mean(log2_tpm),
+            .groups = "drop") |>
+  pivot_wider(names_from = gene_name, 
+              values_from = log2_tpm)
 ```
 
 ## Calculate sample distances
@@ -129,9 +106,7 @@ cluster_matrix <- cluster_df |>
 
 rownames(cluster_matrix) <- sample_ids
 
-sample_dist <- dist(
-  cluster_matrix
-)
+sample_dist <- dist(cluster_matrix)
 ```
 
 ## Hierarchical clustering
@@ -139,48 +114,36 @@ sample_dist <- dist(
 The purpose of clustering is to answer the question: "Do the expression data naturally divide the patients into groups?" We are not using any prior knowledge about risk groups or outcomes. Instead, we let the data determine which samples are most similar to each other and investigate whether meaningful patient subgroups emerge.
 
 ```{r}
-sample_cluster <- hclust(
-  sample_dist,
-  method = "complete"
-)
+sample_cluster <- hclust(sample_dist, 
+                         method = "complete")
 ```
 
 ```{r}
-png(
-  filename = here(
-    "results",
-    "08_hierarchical_clustering.png"
-  ),
-  width = 1200,
-  height = 800,
-  type = "cairo"
-)
+png(filename = here("results", 
+                    "08_hierarchical_clustering.png"), 
+    width = 1200, 
+    height = 800, 
+    type = "cairo")
 
-plot(
-  sample_cluster,
-  labels = FALSE,
-  main = "Hierarchical clustering of AML samples",
-  xlab = "Samples",
-  sub = ""
-)
+plot(sample_cluster, 
+     labels = FALSE, 
+     main = "Hierarchical clustering of AML samples", 
+     xlab = "Samples", 
+     sub = "")
 dev.off()
 ```
 
 ```{r}
-plot(
-  sample_cluster,
-  labels = FALSE,
-  main = "Hierarchical clustering of AML samples",
-  xlab = "Samples",
-  sub = ""
-)
+plot(sample_cluster, 
+     labels = FALSE, 
+     main = "Hierarchical clustering of AML samples", 
+     xlab = "Samples", 
+     sub = "")
 ```
 
 ```{r}
-cluster_membership <- cutree(
-  sample_cluster,
-  k = 3
-)
+cluster_membership <- cutree(sample_cluster, 
+                             k = 3)
 table(cluster_membership)
 ```
 
@@ -188,39 +151,28 @@ Hierarchical clustering identified three sample groups based on expression simil
 
 ```{r}
 cluster_df <- cluster_df |>
-  mutate(
-    cluster = factor(cluster_membership)
-  )
+  mutate(cluster = factor(cluster_membership))
 ```
 
 Finding clusters alone is not enough because clustering algorithms will always create groups. We therefore need to check whether the groups correspond to something biologically or clinically meaningful. Comparing them with ELN risk categories helps us assess whether the clusters capture known differences in disease severity rather than random variation.
 
 ```{r}
 cluster_eln_df <- augment_df |>
-  distinct(
-    sample_id,
-    eln_risk_classification
-  ) |>
-  right_join(
-    cluster_df |>
-      select(
-        sample_id,
-        cluster
-      ),
-    by = "sample_id"
-  ) |>
-  count(
-    cluster,
-    eln_risk_classification
-  )
+  distinct(sample_id, 
+           eln_risk_classification) |>
+  right_join(cluster_df |>  
+               select(sample_id,
+                      cluster), 
+             by = "sample_id") |> 
+  count(cluster, 
+        eln_risk_classification)
+
 cluster_eln_df
 ```
 
 ```{r}
-print(
-  cluster_eln_df,
-  n = Inf
-)
+print(cluster_eln_df, 
+      n = Inf)
 ```
 
 The identified clusters did not show a clear correspondence with ELN risk groups. This suggests that the expression-based clusters capture biological variation that extends beyond the information represented by ELN classification.

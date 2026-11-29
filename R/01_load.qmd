@@ -140,10 +140,8 @@ data_query <- GDCquery(
 ```
 
 ```{r}
-clinical_raw <- GDCquery_clinic(
-  project = "BEATAML1.0-COHORT",
-  type = "clinical"
-) |> 
+clinical_raw <- GDCquery_clinic(project = "BEATAML1.0-COHORT", 
+                                type = "clinical") |> 
   as_tibble(.name_repair = make.unique)
 ```
 
@@ -168,7 +166,7 @@ if (nrow(data_query$results[[1]]) == length(manifest_ids)) {
   GDCdownload(query = data_query,
               directory = raw_data_dir)
 } else {
-  cat("Mismatch in size between filtered query and MANIFEST ids provided.")
+  stop("Mismatch in size between filtered query and MANIFEST ids provided.")
 }
 ```
 
@@ -197,8 +195,12 @@ if (!file.exists(gtf_path)) {
 ```{r}
 GDC_path <- file.path(raw_data_dir,
                       data_query$project,
-                      gsub(" ", "_", data_query$data.category),
-                      gsub(" ", "_", data_query$data.type))
+                      gsub(" ", 
+                           "_", 
+                           data_query$data.category),
+                      gsub(" ", 
+                           "_", 
+                           data_query$data.type))
 
 dataset_paths <- list.files(path = GDC_path,
                             recursive = TRUE,
@@ -206,42 +208,42 @@ dataset_paths <- list.files(path = GDC_path,
 ```
 
 ```{r}
-raw_df <- readr::read_tsv(file = dataset_paths,
-                          comment = "#",
-                          id = "file",
-                          show_col_types = FALSE)
+raw_df <- read_tsv(file = dataset_paths, 
+                   comment = "#", 
+                   id = "file",
+                   show_col_types = FALSE)
 
-raw_gtf <- readr::read_tsv(file = gtf_path,
-                           comment = "#",
-                           show_col_types = FALSE,
-                           col_names = c("chr",
-                                         "source",
-                                         "feature",
-                                         "start",
-                                         "end",
-                                         "score",
-                                         "strand",
-                                         "frame",
-                                         "attr"),
-                           col_types = "cccddcccc")
+raw_gtf <- read_tsv(file = gtf_path,
+                    comment = "#", 
+                    show_col_types = FALSE, 
+                    col_names = c("chr", 
+                                  "source", 
+                                  "feature", 
+                                  "start", 
+                                  "end", 
+                                  "score", 
+                                  "strand", 
+                                  "frame", 
+                                  "attr"), 
+                    col_types = "cccddcccc")
 ```
 
 ## Write data file
 
 ```{r}
-readr::write_tsv(raw_df,
-                 file.path(data_dir,
-                           "01_dat_load.tsv.gz"))
+write_tsv(raw_df, 
+          file.path(data_dir, 
+                    "01_dat_load.tsv.gz"))
 
-readr::write_tsv(clinical_raw, 
-                 file.path(data_dir, 
-                           "01_clin_load.tsv.gz"))
+write_tsv(clinical_raw, 
+          file.path(data_dir, 
+                    "01_clin_load.tsv.gz"))
 
-readr::write_tsv(sample_map_raw, 
-                 file.path(data_dir,
-                           "01_sample_map_load.tsv.gz"))
+write_tsv(sample_map_raw, 
+          file.path(data_dir, 
+                    "01_sample_map_load.tsv.gz"))
 
-readr::write_tsv(raw_gtf,
-                 file.path(data_dir,
-                           "01_gtf_load.tsv.gz"))
+write_tsv(raw_gtf, 
+          file.path(data_dir, 
+                    "01_gtf_load.tsv.gz"))
 ```
