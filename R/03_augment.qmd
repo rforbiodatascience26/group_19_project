@@ -82,16 +82,12 @@ meta_df <- sample_map_clean |>
             by = join_by(submitter_id))
 ```
 
-#### Merge metadata with count matrix
+#### Merge metadata and gene lengths with count matrix
 
 ```{r}
 augment_df <- clean_df |> 
   left_join(meta_df,
-            by = join_by(sample_id))
-```
-
-```{r}
-augment_df <- augment_df |>
+            by = join_by(sample_id)) |> 
   left_join(gene_lengths,
             by = join_by(gene_id))
 ```
