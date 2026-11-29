@@ -94,10 +94,10 @@ forest_plot <- model_vital_df |>
                 width = 0.2) +
   geom_point(size = 3) +
   labs(title = "Differentially Expressed Genes: Alive vs Dead vital status",
-       subtitle = "Genes of lowest FDR (BeatAML1.0-COHORT)",
+       subtitle = "Genes of lowest q-value (BeatAML1.0-COHORT)",
        x = expression(log[2] ~ "Fold Change (95% CI)"),
        y = NULL,
-       color = "FDR (5%)") +
+       color = "q-value (5%)") +
   theme_minimal(base_size = 12) +
   theme(panel.grid.minor = element_blank())
 
@@ -106,12 +106,12 @@ forest_plot
 
 ```{r}
 volcano_plot <- model_vital_df |>
-  mutate(neg_log10_p = -log10(p.value),
-         label = if_else(p.value < 0.05 & abs(estimate) > 1, 
+  mutate(neg_log10_p = -log10(p.adj),
+         label = if_else(p.adj < 0.05 & abs(estimate) > 1, 
                          gene_name, NA_character_)) |>
   ggplot(aes(x = estimate, 
              y = neg_log10_p, 
-             color = p.value < 0.05 & abs(estimate) > 1)) +
+             color = p.adj < 0.05 & abs(estimate) > 1)) +
   geom_point(alpha = 0.6, 
              size = 1.8) +
   geom_hline(yintercept = -log10(0.05), 
@@ -128,11 +128,11 @@ volcano_plot <- model_vital_df |>
   scale_color_manual(values = c("FALSE" = "steelblue", 
                                 "TRUE" = "maroon"),
                      labels = c("FALSE" = "Not significant", 
-                                "TRUE" = "p-value < 0.05")) +
+                                "TRUE" = "q-value < 0.05")) +
   labs(title = "Volcano Plot: Alive vs Dead vital status",
        subtitle = "(BeatAML1.0-COHORT)",
        x = expression(log[2] ~ "Fold Change"),
-       y = expression(-log[10] ~ "(p-value)"),
+       y = expression(-log[10] ~ "(q-value)"),
        color = NULL) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top")
@@ -143,19 +143,15 @@ volcano_plot
 ```{r}
 #| echo: false
 
-ggsave(
-  file.path(results_dir, "05_vital_forest_plot.png"),
-  plot = forest_plot,
-  width = 8,
-  height = 6,
-  dpi = 300
-)
+ggsave(file.path(results_dir, "05_vital_forest_plot.png"),
+       plot = forest_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 
-ggsave(
-  file.path(results_dir, "05_vital_volcano_plot.png"),
-  plot = volcano_plot,
-  width = 8,
-  height = 6,
-  dpi = 300
-)
+ggsave(file.path(results_dir, "05_vital_volcano_plot.png"),
+       plot = volcano_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 ```

@@ -58,11 +58,9 @@ model_eln_df <- eln_nest_df |>
   filter(term != "(Intercept)") |> 
   select(gene_name, p.value, estimate, conf.low, conf.high) |> 
   ungroup() |> 
-  mutate(
-    p.adj = p.adjust(p = p.value, method = "fdr"),
-    significant = p.adj < 0.05,
-    FC = 2^abs(estimate),
-  ) |> 
+  mutate(p.adj = p.adjust(p = p.value, method = "fdr"),
+         significant = p.adj < 0.05,
+         FC = 2^abs(estimate)) |> 
   relocate(FC, .before = conf.low) |> 
   arrange(p.adj)
 ```
@@ -88,10 +86,10 @@ forest_plot <- model_eln_df |>
                 width = 0.2) +
   geom_point(size = 3) +
   labs(title = "Differentially Expressed Genes: Favorable vs Adverse ELN risk",
-       subtitle = "Genes of lowest FDR (BeatAML1.0-COHORT)",
+       subtitle = "Genes of lowest q-value (BeatAML1.0-COHORT)",
        x = expression(log[2] ~ "Fold Change (95% CI)"),
        y = NULL,
-       color = "FDR (5%)") +
+       color = "q-value (5%)") +
   theme_minimal(base_size = 12) +
   theme(panel.grid.minor = element_blank())
 
@@ -100,12 +98,12 @@ forest_plot
 
 ```{r}
 volcano_plot <- model_eln_df |>
-  mutate(neg_log10_p = -log10(p.value),
-         label = if_else(p.value < 0.05 & abs(estimate) > 1, 
+  mutate(neg_log10_p = -log10(p.adj),
+         label = if_else(p.adj < 0.05 & abs(estimate) > 1, 
                          gene_name, NA_character_)) |>
   ggplot(aes(x = estimate, 
              y = neg_log10_p, 
-             color = p.value < 0.05 & abs(estimate) > 1)) +
+             color = p.adj < 0.05 & abs(estimate) > 1)) +
   geom_point(alpha = 0.6, 
              size = 1.8) +
   geom_hline(yintercept = -log10(0.05), 
@@ -122,11 +120,11 @@ volcano_plot <- model_eln_df |>
   scale_color_manual(values = c("FALSE" = "steelblue", 
                                 "TRUE" = "maroon"),
                      labels = c("FALSE" = "Not significant", 
-                                "TRUE" = "p-value < 0.05")) +
+                                "TRUE" = "q-value < 0.05")) +
   labs(title = "Volcano Plot: Favorable vs Adverse ELN risk",
        subtitle = "(BeatAML1.0-COHORT)",
        x = expression(log[2] ~ "Fold Change"),
-       y = expression(-log[10] ~ "(p-value)"),
+       y = expression(-log[10] ~ "(q-value)"),
        color = NULL) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top")
@@ -137,29 +135,25 @@ volcano_plot
 ```{r}
 #| echo: false
 
-ggsave(
-  file.path(results_dir, "06_eln_forest_plot.png"),
+ggsave(file.path(results_dir, "06_eln_forest_plot.png"),
   plot = forest_plot,
   width = 8,
   height = 6,
-  dpi = 300
-)
+  dpi = 300)
 
-ggsave(
-  file.path(results_dir, "06_eln_volcano_plot.png"),
+ggsave(file.path(results_dir, "06_eln_volcano_plot.png"),
   plot = volcano_plot,
   width = 8,
   height = 6,
-  dpi = 300
-)
+  dpi = 300)
 ```
 
 ### Multivariate linear model to adjust for confounders
 
-We test whether the top 5 significant genes found in the ELN risk classification analysis remain significant after adjusting for sex. The adjustment is obtained by the addition of linear terms based on these variables.
+We test whether the significant genes found in the ELN risk classification analysis remain significant after adjusting for sex. The adjustment is obtained by the addition of linear terms based on these variables.
 
 ```{r}
-eln_top5 <- model_eln_df |> 
+eln_sig <- model_eln_df |> 
   filter(significant) |> 
   pull(gene_name)
 
@@ -175,6 +169,8 @@ eln_confounder_df <- augment_df |>
   group_by(gene_name) |> 
   nest()
 ```
+
+We apply the linear model to each gene:
 
 ```{r}
 eln_confounder_nest_df <- eln_confounder_df |> 
@@ -202,20 +198,16 @@ model_eln_confounder_df <- eln_confounder_nest_df |>
 We investigate if genes remained significant
 
 ```{r}
-eln_conf_top5_sig <- model_eln_confounder_df |> 
-  filter(gene_name %in% eln_top5) |> 
+eln_model_conf_sig <- model_eln_confounder_df |> 
+  filter(gene_name %in% eln_sig) |> 
   arrange(gene_name) |> 
-  pull(significant,gene_name)
+  pull(significant, gene_name)
 
-eln_top5_sig <- model_eln_df |> 
-  filter(gene_name %in% eln_top5) |> 
+eln_model_sig <- model_eln_df |> 
+  filter(gene_name %in% eln_sig) |> 
   arrange(gene_name) |> 
   pull(significant, gene_name)
 
 cat("Gene remained significant after adjusting for confounder:\n")
-eln_top5_sig == eln_conf_top5_sig
-```
-
-```{r}
-glimpse(augment_df)
+eln_model_sig == eln_model_conf_sig
 ```
