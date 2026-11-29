@@ -30,7 +30,7 @@ augment_df <- readr::read_tsv(file = file.path(data_dir,
 
 ### DEA stratified on ELN risk
 
-Same pipeline is repeated on the data with ELN risk classification as stratifying factor.
+Same pipeline is repeated on the data with ELN risk classification as stratifying factor. We here select the two polar classifications: Adverse and Favorable.
 
 ```{r}
 eln_df <- augment_df |>
@@ -59,15 +59,18 @@ model_eln_df <- eln_nest_df |>
   select(gene_name, p.value, estimate, conf.low, conf.high) |> 
   ungroup() |> 
   mutate(p.adj = p.adjust(p = p.value, method = "fdr"),
-         significant = p.adj < 0.05,
-         FC = 2^abs(estimate)) |> 
-  relocate(FC, .before = conf.low) |> 
-  arrange(p.adj)
+         significant = p.adj < 0.05)
 ```
 
+We show the top 10 most significantly differentially expressed genes between the two groups based on the FDR adjusted p-value (q-value):
+
 ```{r}
-slice_min(model_eln_df, p.adj, n=10)
+slice_min(model_eln_df, p.adj, n=10, 
+          with_ties = FALSE) |> 
+  select(gene_name, p.adj, estimate, conf.low, conf.high, significant)
 ```
+
+We observe both up- and downregulated genes half of which are not significant on the defined alpha-level of 5%. This indicates that on a gene level the expression profiles across the two conditions, given our dataset, are very similar. We further explore the results in the following.
 
 #### Visualizations
 
@@ -124,7 +127,7 @@ volcano_plot <- model_eln_df |>
   labs(title = "Volcano Plot: Favorable vs Adverse ELN risk",
        subtitle = "(BeatAML1.0-COHORT)",
        x = expression(log[2] ~ "Fold Change"),
-       y = expression(-log[10] ~ "(q-value)"),
+       y = expression("-" ~ log[10] ~ "(q-value)"),
        color = NULL) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top")
@@ -150,7 +153,7 @@ ggsave(file.path(results_dir, "06_eln_volcano_plot.png"),
 
 ### Multivariate linear model to adjust for confounders
 
-We test whether the significant genes found in the ELN risk classification analysis remain significant after adjusting for sex. The adjustment is obtained by the addition of linear terms based on these variables.
+We test whether the significant genes found in the ELN risk classification analysis remain significant after adjusting for sex. The adjustment is obtained by the addition of a linear term accounting for sex in the linear model. We apply the same pipeline as above.
 
 ```{r}
 eln_sig <- model_eln_df |> 
@@ -170,8 +173,6 @@ eln_confounder_df <- augment_df |>
   nest()
 ```
 
-We apply the linear model to each gene:
-
 ```{r}
 eln_confounder_nest_df <- eln_confounder_df |> 
   mutate(model_object = map(.x = data,
@@ -189,25 +190,22 @@ model_eln_confounder_df <- eln_confounder_nest_df |>
   select(gene_name, p.value, estimate, conf.low, conf.high) |> 
   ungroup() |> 
   mutate(p.adj = p.adjust(p = p.value, method = "fdr"),
-         significant = p.adj < 0.05,
-         FC = 2^abs(estimate)) |> 
-  relocate(FC, .before = conf.low) |> 
-  arrange(p.adj)
+         significant = p.adj < 0.05)
 ```
 
-We investigate if genes remained significant
+We investigate if the genes remained significant by comparing their boolean significance value between before and after confounder adjustment:
 
 ```{r}
 eln_model_conf_sig <- model_eln_confounder_df |> 
   filter(gene_name %in% eln_sig) |> 
-  arrange(gene_name) |> 
   pull(significant, gene_name)
 
 eln_model_sig <- model_eln_df |> 
   filter(gene_name %in% eln_sig) |> 
-  arrange(gene_name) |> 
   pull(significant, gene_name)
 
 cat("Gene remained significant after adjusting for confounder:\n")
 eln_model_sig == eln_model_conf_sig
 ```
+
+Only a single gene, SCN5A, remains signifcant after adjusting for sex.
