@@ -161,7 +161,7 @@ eln_sig <- model_eln_df |>
 eln_confounder_df <- augment_df |>
   filter(eln_risk_classification %in% c("Adverse", "Favorable"),
          sex_at_birth %in% c("male", "female")) |> 
-  select(gene_name, log2_tpm, vital_status, sex_at_birth, eln_risk_classification) |> 
+  select(gene_name, log2_tpm, sex_at_birth, eln_risk_classification) |> 
   mutate(eln_risk_classification = case_when(eln_risk_classification == "Adverse" ~ 0,
                                              eln_risk_classification == "Favorable" ~ 1),
          sex_at_birth = case_when(sex_at_birth == "female" ~ 0,
