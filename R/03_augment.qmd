@@ -118,7 +118,7 @@ n_samples <- nrow(meta_df)
 n_threshold <- n_samples %/% 5
 
 augment_df <- augment_df |> 
-  group_by(gene_name) |> 
+  group_by(gene_id) |> 
   filter(sum(tpm_unstranded > 1) >= n_threshold & gene_type == "protein_coding") |> 
   ungroup()
 ```
