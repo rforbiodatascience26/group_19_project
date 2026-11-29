@@ -75,7 +75,7 @@ model_vital_df <- model_nest_df |>
 We show the top 10 most significantly differentially expressed genes between the two groups based on the FDR adjusted p-value (q-value):
 
 ```{r}
-slice_min(model_eln_df, p.adj, n=10, 
+slice_min(model_vital_df, p.adj, n=10, 
           with_ties = FALSE) |> 
   select(gene_name, p.adj, estimate, conf.low, conf.high, significant)
 ```
