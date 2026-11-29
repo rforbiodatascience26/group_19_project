@@ -21,6 +21,7 @@ library(patchwork)
 
 ```{r}
 data_dir <- here("data")
+results_dir <- here("results")
 
 augment_df <- readr::read_tsv(file = file.path(data_dir,
                                                "03_dat_aug.tsv.gz"),
@@ -94,9 +95,11 @@ pca_34_plot <- pca$x |>
                                "female" = "maroon")) +
   theme_minimal(base_size = 12)
 
-pca_12_plot + pca_34_plot +
+pca_1234_plot <- pca_12_plot + pca_34_plot +
   plot_layout(guides = "collect",
               axes = "collect")
+
+pca_1234_plot
 ```
 
 No clear sex based clusters appear in the latent space visualization of the four components with largest variance explained. It could be that these are captured within even lower-order components, however it could also indicate that sex affects the variance in the gene expression to a very small degree and therefore is not an effective confounder. There could still be non-linear relationships that this linear projection cannot capture.
@@ -106,7 +109,7 @@ No clear sex based clusters appear in the latent space visualization of the four
 
 ggsave(
   file.path(results_dir, "07_pca_sex_plot.png"),
-  plot = volcano_plot,
+  plot = pca_1234_plot,
   width = 8,
   height = 6,
   dpi = 300

@@ -19,7 +19,8 @@ library(ggrepel)
 ```
 
 ```{r}
-data_dir <- here("data")  
+data_dir <- here("data")
+results_dir <- here("results")
 
 augment_df <- readr::read_tsv(file = file.path(data_dir,
                                                "03_dat_aug.tsv.gz"),

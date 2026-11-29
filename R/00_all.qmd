@@ -44,16 +44,23 @@ quarto_render(here("R",
 
 ```{r}
 #| label: run-05_analysis_1.qmd
-#| eval: FALSE
+#| eval: true
 quarto_render(here("R", 
                    "05_analysis_1.qmd"))
 ```
 
 ```{r}
 #| label: run-06_analysis_2.qmd
-#| eval: FALSE
+#| eval: true
 quarto_render(here("R", 
                    "06_analysis_2.qmd"))
+```
+
+```{r}
+#| label: run-07_analysis_3.qmd
+#| eval: true
+quarto_render(here("R", 
+                   "07_analysis_3.qmd"))
 ```
 
 ### Move results
