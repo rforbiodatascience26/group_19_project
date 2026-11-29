@@ -160,7 +160,8 @@ png(
     "08_hierarchical_clustering.png"
   ),
   width = 1200,
-  height = 800
+  height = 800,
+  type = "cairo"
 )
 
 plot(
