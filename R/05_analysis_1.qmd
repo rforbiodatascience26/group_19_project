@@ -29,7 +29,7 @@ augment_df <- readr::read_tsv(file = file.path(data_dir,
 
 ## Manual differential expression analysis
 
-To uncover what genes are up- or downregulated based on different stratifications such as: age groups, race, vital status etc.
+From the prior descriptive analysis we are now aware that we are working with a diverse cohort of patients with acute myeloid leukemia. We would like to investigate whether these diverse patient characteristics are affecting the gene expression, which in turn may be indicative of the state of the patient, the further development of the disease, and overall elucidates underlying and driving factors behind the disease differentiation. This we do by performing a manual differential expression analysis (manual, as we do not employ optimized pipelines and algorithms such as limma-voom, DESeq2 or edgeR) applying a linear base model to the gene expression data stratified on a certain patient state, to conclude whether there is a signifcant difference in the gene expression of two states. From this we may uncover both specific and groups of genes that are up- or downregulated specific to the state which may act as genetic drivers and potential bio markers.
 
 ### DEA stratified on vital status
 
@@ -110,7 +110,7 @@ volcano_plot <- model_vital_df |>
                          gene_name, NA_character_)) |>
   ggplot(aes(x = estimate, 
              y = neg_log10_p, 
-             color = p.value < 0.05)) +
+             color = p.value < 0.05 & abs(estimate) > 1)) +
   geom_point(alpha = 0.6, 
              size = 1.8) +
   geom_hline(yintercept = -log10(0.05), 
@@ -216,7 +216,7 @@ volcano_plot <- model_eln_df |>
                          gene_name, NA_character_)) |>
   ggplot(aes(x = estimate, 
              y = neg_log10_p, 
-             color = p.value < 0.05)) +
+             color = p.value < 0.05 & abs(estimate) > 1)) +
   geom_point(alpha = 0.6, 
              size = 1.8) +
   geom_hline(yintercept = -log10(0.05), 
