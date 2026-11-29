@@ -126,7 +126,9 @@ gtf_path <- file.path(raw_data_dir,
                       gtf_file)
 ```
 
-### Queue The Cancer Genome Atlas for count and clinical data
+### Queue Genomic Data Commons for count and clinical data
+
+Data is made available by the National Cancer Institute at <https://portal.gdc.cancer.gov/>
 
 ```{r}
 data_query <- GDCquery(
