@@ -6,14 +6,16 @@ format:
 editor: visual
 ---
 
-## Unsupervised clustering analysis 
+## Unsupervised clustering analysis
 
 ```{r}
 #| message: false
 #| warning: false
-library("tidyverse")
-library("here")
+library(tidyverse)
+library(here)
+
 data_dir <- here("data")
+
 augment_df <- readr::read_tsv(
   file = file.path(
     data_dir,
@@ -65,7 +67,7 @@ glimpse(heatmap_df)
 Before running clustering, we want to see whether any obvious patterns already exist in the data. A heatmap gives a quick visual overview and helps us judge whether samples appear to form groups or whether certain genes show consistent expression patterns across subsets of patients.
 
 ```{r}
-ggplot(
+heatmap_plot <- ggplot(
   heatmap_df,
   aes(
     x = sample_id,
@@ -87,6 +89,18 @@ ggplot(
     axis.text.x = element_blank(),
     axis.ticks.x = element_blank()
   )
+
+ggsave(
+  filename = here(
+    "results",
+    "08_heatmap.png"
+  ),
+  plot = heatmap_plot,
+  width = 10,
+  height = 6
+)
+
+heatmap_plot
 ```
 
 The heatmap revealed substantial variation in gene expression across AML samples. Several genes showed marked differences in expression between subsets of patients, supporting the presence of biological heterogeneity within the cohort
@@ -136,6 +150,31 @@ sample_cluster <- hclust(
   sample_dist,
   method = "complete"
 )
+
+```
+
+```{r}
+png(
+  filename = here(
+    "results",
+    "08_hierarchical_clustering.png"
+  ),
+  width = 1200,
+  height = 800
+)
+
+plot(
+  sample_cluster,
+  labels = FALSE,
+  main = "Hierarchical clustering of AML samples",
+  xlab = "Samples",
+  sub = ""
+)
+
+dev.off()
+```
+
+```{r}
 plot(
   sample_cluster,
   labels = FALSE,
