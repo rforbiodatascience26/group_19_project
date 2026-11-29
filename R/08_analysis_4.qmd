@@ -25,10 +25,6 @@ augment_df <- readr::read_tsv(
 )
 ```
 
-```{r}
-glimpse(augment_df)
-```
-
 ## Select most variable genes
 
 We need to reduce the complexity of the dataset before clustering. If we include thousands of genes, many of them contribute mostly noise and make patterns harder to detect. By selecting the most variable genes, we focus on the genes that are most likely to separate patients into meaningful groups.
