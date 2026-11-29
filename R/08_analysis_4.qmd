@@ -11,8 +11,8 @@ editor: visual
 ```{r}
 #| message: false
 #| warning: false
-library(tidyverse)
-library(here)
+library("tidyverse")
+library("here")
 
 data_dir <- here("data")
 
@@ -23,10 +23,6 @@ augment_df <- readr::read_tsv(
   ),
   show_col_types = FALSE
 )
-```
-
-```{r}
-glimpse(augment_df)
 ```
 
 ## Select most variable genes
@@ -59,7 +55,6 @@ heatmap_df <- augment_df |>
     gene_name,
     log2_tpm
   )
-glimpse(heatmap_df)
 ```
 
 ## Creating the heatmap
@@ -121,7 +116,6 @@ cluster_df <- heatmap_df |>
     names_from = gene_name,
     values_from = log2_tpm
   )
-glimpse(cluster_df)
 ```
 
 ## Calculate sample distances
@@ -138,7 +132,6 @@ rownames(cluster_matrix) <- sample_ids
 sample_dist <- dist(
   cluster_matrix
 )
-sample_dist
 ```
 
 ## Hierarchical clustering
@@ -150,7 +143,6 @@ sample_cluster <- hclust(
   sample_dist,
   method = "complete"
 )
-
 ```
 
 ```{r}
@@ -171,7 +163,6 @@ plot(
   xlab = "Samples",
   sub = ""
 )
-
 dev.off()
 ```
 
