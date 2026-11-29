@@ -68,7 +68,8 @@ gene_lengths <- gtf_clean |>
     .groups = "drop") |>
   mutate(block_length = block_end - block_start + 1) |>
   group_by(gene_id) |>
-  summarise(gene_length = sum(block_length))
+  summarise(gene_length = sum(block_length),
+            .groups = "drop")
 ```
 
 #### Construct metadata
@@ -93,6 +94,19 @@ augment_df <- clean_df |>
 augment_df <- augment_df |>
   left_join(gene_lengths,
             by = join_by(gene_id))
+```
+
+#### Calculate RPK and TPM
+
+```{r}
+augment_df <- augment_df |>
+  group_by(sample_id) |>
+  mutate(rpk = unstranded / (gene_length / 1000),
+                             tpm_estimate = rpk / (sum(rpk) / 1000000),
+         rpk = round(rpk,
+                     4),
+         tpm_estimate = round(tpm_estimate,
+                              4))
 ```
 
 #### Select subset of genes to perform analysis on
