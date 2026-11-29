@@ -63,6 +63,13 @@ quarto_render(here("R",
                    "07_analysis_3.qmd"))
 ```
 
+```{r}
+#| label: run-08_analysis_4.qmd
+#| eval: true
+quarto_render(here("R", 
+                   "08_analysis_4.qmd"))
+```
+
 ### Move results
 
 quarto renders our documents in a file structure relativ to where the quarto document is in the project. This workaround moves the fils to the results folder and deletes the R sub folder.
