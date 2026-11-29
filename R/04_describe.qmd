@@ -28,6 +28,14 @@ describe_df <- readr::read_tsv(file = file.path(data_dir,
                                show_col_types = FALSE)
 ```
 
+### Workaround for age_at_diagnosis
+
+```{r}
+describe_df <- describe_df |>
+  mutate(age_years = round(age_at_diagnosis / 365.25,
+                                  digits = 1))
+```
+
 ## Dataset overview
 
 ```{r}
@@ -156,4 +164,12 @@ describe_df |>
            y = n)) +
     geom_col() +
     coord_flip()
+```
+
+#### QC on estimated TPM
+
+We compare our estimated TPM to the TPM from the study, in order to verify the accuracy of our computations.
+
+```{r}
+all(describe_df$tpm_unstranded == describe_df$tpm_estimate)
 ```
