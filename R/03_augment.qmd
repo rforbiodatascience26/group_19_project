@@ -101,12 +101,13 @@ augment_df <- augment_df |>
 ```{r}
 augment_df <- augment_df |>
   group_by(sample_id) |>
-  mutate(rpk = unstranded / (gene_length / 1000),
-                             tpm_estimate = rpk / (sum(rpk) / 1000000),
-         rpk = round(rpk,
-                     4),
-         tpm_estimate = round(tpm_estimate,
-                              4))
+  mutate(rpk = unstranded / (gene_length / 1000), 
+         tpm_estimate = rpk / (sum(rpk) / 1000000), 
+         rpk = round(rpk, 
+                     4), 
+         tpm_estimate = round(tpm_estimate, 
+                              4)) |>
+  ungroup()
 ```
 
 #### Select subset of genes to perform analysis on
@@ -134,13 +135,12 @@ augment_df <- augment_df |>
            .before = submitter_id)
 ```
 
-#### Convert to count matrix with samples as columns
+#### Calculate age in years
 
 ```{r}
-#augment_df_wider <- augment_df |>
-#  select(sample_id, gene_id, unstranded) |>
-#  pivot_wider(names_from = sample_id,
-#              values_from = unstranded)
+augment_df <- augment_df |>
+  mutate(age_years = round(age_at_diagnosis / 365.25,
+                                  digits = 1))
 ```
 
 ### Write data file
