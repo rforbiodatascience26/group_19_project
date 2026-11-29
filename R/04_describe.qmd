@@ -28,14 +28,6 @@ describe_df <- readr::read_tsv(file = file.path(data_dir,
                                show_col_types = FALSE)
 ```
 
-### Workaround for age_at_diagnosis
-
-```{r}
-describe_df <- describe_df |>
-  mutate(age_years = round(age_at_diagnosis / 365.25,
-                                  digits = 1))
-```
-
 ## Dataset overview
 
 ```{r}
