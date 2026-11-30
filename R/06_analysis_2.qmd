@@ -85,7 +85,7 @@ slice_min(model_eln_df,
          significant)
 ```
 
-We observe both up- and downregulated genes half of which are not significant on the defined alpha-level of 5%. This indicates that on a gene level the expression profiles across the two conditions, given our dataset, are very similar. We further explore the results in the following.
+We observe both up- and downregulated genes half of which (of the ones displayed) are not significant on the defined alpha-level of 5%. This indicates that on a gene level the expression profiles across the two conditions, given our dataset, are very similar. We further explore the results in the following.
 
 #### Visualizations
 
