@@ -177,3 +177,20 @@ ggsave(file.path(results_dir,
   height = 6,
   dpi = 300)
 ```
+
+```{r}
+#| echo: false
+
+png(
+  filename = file.path(results_dir,
+    "08_hierarchical_clustering.png"),
+  width = 1200,
+  height = 800,
+  type = "cairo")
+
+plot(sample_cluster,
+  labels = FALSE,
+  main = "Hierarchical Clustering of AML Samples",
+  xlab = "Samples",
+  sub = "")
+```
