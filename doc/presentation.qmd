@@ -7,35 +7,75 @@ format:
     footer: "r4bds - group 19 - 2026"
 ---
 
-## Data
+## Introduction to data
 
 Data is from Genomic Data Commons made available at National Cancer Institute
 
 <https://portal.gdc.cancer.gov/>
 
+- Reason behind selecting dataset
+   - Wanted to emulate the data wrangling process that tidyverse excels at
+- What the dataset contains
 
 <!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
-<!--# ---------------------------------------------------------------------- -->
-## Data2
-
-Data is from Genomic Data Commons made available at National Cancer Institute
-
-<https://portal.gdc.cancer.gov/>
-
 
 <!--# ---------------------------------------------------------------------- -->
+
+## Data preparation
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+- Directory structure with each sample in own directory
+- Idea of performing RNA-seq
+
+```
+BEATAML1.0-COHORT/
+└── Transcriptome_Profiling/
+    └── Gene_Expression_Quantification/
+        ├── <uuid-1>/
+        │   └── <file-uuid-1>.rna_seq.augmented_star_gene_counts.tsv
+        ├── <uuid-2>/
+        │   └── <file-uuid-2>.rna_seq.augmented_star_gene_counts.tsv
+        ├── <uuid-3>/
+        │   └── <file-uuid-3>.rna_seq.augmented_star_gene_counts.tsv
+        ├── ...
+        └── <uuid-75>/
+            └── <file-uuid-75>.rna_seq.augmented_star_gene_counts.tsv
+
+77 directories, 75 files
+```
+
+:::
+
+::: {.column width="50%"}
+
+![](images/03_key_plot_1.png){fig-align="center"}
+
+:::
+
+::::
+
+<!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
+
 <!--# ---------------------------------------------------------------------- -->
+
 ## Bullets
 
 When you click the **Render** button a document will be generated that includes:
 
-- Content authored with markdown
-- Output from executable code
+-   Content authored with markdown
+-   Output from executable code
 
 <!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
+
 <!--# ---------------------------------------------------------------------- -->
 
 ## Code
@@ -47,7 +87,9 @@ When you click the **Render** button a presentation will be generated that inclu
 ```
 
 <!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
+
 <!--# ---------------------------------------------------------------------- -->
 
 ## New page
@@ -57,7 +99,9 @@ Text on my new page
 ![](images/03_key_plot_1.png){fig-alt="This is a plot"}
 
 <!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
+
 <!--# ---------------------------------------------------------------------- -->
 
 ## New page
@@ -67,7 +111,9 @@ Text on my new page
 ![](images/03_key_plot_1.png){fig-alt="This is a plot"}
 
 <!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
+
 <!--# ---------------------------------------------------------------------- -->
 
 ## New page
@@ -77,7 +123,9 @@ Text on my new page
 ![](images/03_key_plot_1.png){fig-alt="This is a plot"}
 
 <!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
+
 <!--# ---------------------------------------------------------------------- -->
 
 ## New page
@@ -87,7 +135,9 @@ Text on my new page
 ![](images/03_key_plot_1.png){fig-alt="This is a plot"}
 
 <!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
+
 <!--# ---------------------------------------------------------------------- -->
 
 ## New page
@@ -97,7 +147,9 @@ Text on my new page
 ![](images/03_key_plot_1.png){fig-alt="This is a plot"}
 
 <!--# ---------------------------------------------------------------------- -->
+
 <!--# SLIDE ---------------------------------------------------------------- -->
+
 <!--# ---------------------------------------------------------------------- -->
 
 ## New page
@@ -105,4 +157,3 @@ Text on my new page
 Text on my new page
 
 ![](images/03_key_plot_1.png){fig-alt="This is a plot"}
-
