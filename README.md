@@ -9,7 +9,7 @@
 
 # On how to retrieve data
 
-The data used in this project was collected from the National Cancer Institute - GDC Data Portal via its Cohort Builder. All data belongs to the "Functional Genomic Landscape of Acute Myeloid Leukemia" project, BEATAML1.0-COHORT (data released February 28, 2022; retrieved November 11, 2026). Due to the magnitude of data, only 67 cases and 75 files were selected among 826 cases and 16,794 files total.
+The data used in this project was collected from the National Cancer Institute - GDC Data Portal via its Cohort Builder. All data belongs to the "Functional Genomic Landscape of Acute Myeloid Leukemia" project, BEATAML1.0-COHORT (data released February 28, 2022; retrieved November 11, 2026). Due to the magnitude of data, only 67 cases and 67 files were selected among 826 cases and 16,794 files total.
 
 The basis of this decision was primarily to ensure the cases shared the same workflow, assay, and primary diagnosis, that is, STAR - Counts, RNAseq, and acute myeloid leukemia with mutated NPM1. Additionally, only open-access files were selected.
 
