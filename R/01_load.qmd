@@ -37,7 +37,7 @@ if (!dir.exists(raw_data_dir)) {
 
 ## Load data
 
-Manifest of the studies we want to compare
+Manifest of the studies we want to compare. Added to ensure reproducibility.
 
 ```{r}
 manifest_ids <- c("b9ce4455-6be7-4e59-8fe3-617eada17989",
@@ -109,15 +109,6 @@ manifest_ids <- c("b9ce4455-6be7-4e59-8fe3-617eada17989",
                   "2819b67c-2e60-4126-b5e4-5245eadff554")
 ```
 
-To compute the TPM for each gene, download the gene annotation GDC.h38 GENCODE v36 GTF for fetching gene lengths later.
-
-```{r}
-gtf_url <- "https://api.gdc.cancer.gov/data/be002a2c-3b27-43f3-9e0f-fd47db92a6b5"
-gtf_file <- "gencode.v36.annotation.gtf.gz"
-gtf_path <- file.path(raw_data_dir,
-                      gtf_file)
-```
-
 ### Queue Genomic Data Commons for count and clinical data
 
 Data is made available by the National Cancer Institute at <https://portal.gdc.cancer.gov/>
@@ -172,7 +163,14 @@ if (file.exists("MANIFEST.txt")) {
 }
 ```
 
+To compute the TPM for each gene, download the gene annotation GDC.h38 GENCODE v36 GTF for calculating gene lengths.
+
 ```{r}
+gtf_url <- "https://api.gdc.cancer.gov/data/be002a2c-3b27-43f3-9e0f-fd47db92a6b5"
+gtf_file <- "gencode.v36.annotation.gtf.gz"
+gtf_path <- file.path(raw_data_dir,
+                      gtf_file)
+
 options(timeout = 600)
 
 if (!file.exists(gtf_path)) {
@@ -182,7 +180,7 @@ if (!file.exists(gtf_path)) {
 }
 ```
 
-### Read data
+### Read data files
 
 ```{r}
 GDC_path <- file.path(raw_data_dir,
