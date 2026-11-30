@@ -28,7 +28,7 @@ augment_df <- read_tsv(file = file.path(data_dir,
                        show_col_types = FALSE)
 ```
 
-#### PCA analysis to investigate potential confounder
+#### PCA to investigate potential confounder
 
 From the prior analysis, we observed how adjusting for sex in the linear model affected the analysis results by altering the significance of certain genes. This may indicate that sex is a confounder. To further explore this we want to investigate whether any variance based clusters surface from visualizing the gene expression using a PCA model. This would be another strong indicator of sex potentially affecting the DEA, and being an important parameter we wish to account for, when concluding what genes are significantly differentially expressed due to the condition and NOT as biological baseline difference due to sex. In order to enhance the strength of visualization, we use the 1000 most variable genes, as these are the most likely candidates for creating the underlying class patterns and prevent interference from noisy genes of low information.
 
