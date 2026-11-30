@@ -5,11 +5,7 @@ format:
     embed-resources: true
 editor: visual
 ---
-
-## Unsupervised clustering analysis
-
 ### Load environment
-
 ```{r}
 #| message: false
 #| warning: false
@@ -17,6 +13,9 @@ library("tidyverse")
 library("here")
 library("readr")
 ```
+
+## Unsupervised clustering analysis
+
 
 ```{r}
 data_dir <- here("data")
@@ -26,7 +25,7 @@ augment_df <- read_tsv(file = file.path(data_dir,
                        show_col_types = FALSE)
 ```
 
-## Select most variable genes
+#### Selection of highly variable genes
 
 We need to reduce the complexity of the dataset before clustering. If we include thousands of genes, many of them contribute mostly noise and make patterns harder to detect. By selecting the most variable genes, we focus on the genes that are most likely to separate patients into meaningful groups.
 
@@ -41,7 +40,7 @@ top25_var <- augment_df |>
 top25_var
 ```
 
-## Create heatmap dataset
+#### Hierarchical clustering
 
 ```{r}
 heatmap_df <- augment_df |>
@@ -51,39 +50,9 @@ heatmap_df <- augment_df |>
          log2_tpm)
 ```
 
-## Creating the heatmap
-
 Before running clustering, we want to see whether any obvious patterns already exist in the data. A heatmap gives a quick visual overview and helps us judge whether samples appear to form groups or whether certain genes show consistent expression patterns across subsets of patients.
 
-```{r}
-heatmap_plot <- ggplot(
-  heatmap_df,
-  aes(x = sample_id, 
-      y = gene_name, 
-      fill = log2_tpm)) +
-  geom_tile() +
-  scale_fill_viridis_c() +
-  labs(title = "Expression heatmap of the 25 most variable genes", 
-       subtitle = "BeatAML1.0-COHORT", 
-       x = "Samples", 
-       y = "Genes", 
-       fill = "log2 TPM") +
-  theme_minimal() +
-  theme(axis.text.x = element_blank(), 
-        axis.ticks.x = element_blank())
-
-ggsave(filename = here("results", 
-                       "08_heatmap.png"), 
-       plot = heatmap_plot, 
-       width = 10, 
-       height = 6)
-
-heatmap_plot
-```
-
-The heatmap revealed substantial variation in gene expression across AML samples. Several genes showed marked differences in expression between subsets of patients, supporting the presence of biological heterogeneity within the cohort
-
-## Prepare clustering matrix
+The heatmap revealed substantial variation in gene expression across AML samples. Several genes showed marked differences in expression between subsets of patients, supporting the presence of biological heterogeneity within the cohort.
 
 ```{r}
 cluster_df <- heatmap_df |>
@@ -95,7 +64,6 @@ cluster_df <- heatmap_df |>
               values_from = log2_tpm)
 ```
 
-## Calculate sample distances
 
 ```{r}
 sample_ids <- cluster_df$sample_id
@@ -109,7 +77,6 @@ rownames(cluster_matrix) <- sample_ids
 sample_dist <- dist(cluster_matrix)
 ```
 
-## Hierarchical clustering
 
 The purpose of clustering is to answer the question: "Do the expression data naturally divide the patients into groups?" We are not using any prior knowledge about risk groups or outcomes. Instead, we let the data determine which samples are most similar to each other and investigate whether meaningful patient subgroups emerge.
 
@@ -131,14 +98,45 @@ plot(sample_cluster,
      xlab = "Samples", 
      sub = "")
 dev.off()
+
 ```
 
+#### Visualizations
+
 ```{r}
-plot(sample_cluster, 
-     labels = FALSE, 
-     main = "Hierarchical clustering of AML samples", 
-     xlab = "Samples", 
-     sub = "")
+heatmap_plot <- ggplot(
+  heatmap_df,
+  aes(
+    x = sample_id,
+    y = gene_name,
+    fill = log2_tpm
+  )
+) +
+  geom_tile() +
+  scale_fill_viridis_c() +
+  labs(
+    title = "Heatmap of Top 25 Most Variable Genes",
+    subtitle = "(BeatAML1.0-COHORT)",
+    x = "Samples",
+    y = "Genes",
+    fill = "log2 TPM"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank())
+heatmap_plot
+```
+
+The heatmap revealed substantial variation in gene expression across AML samples. Several genes showed marked differences in expression between subsets of patients, supporting the presence of biological heterogeneity within the cohort
+
+```{r}
+plot(
+  sample_cluster,
+  labels = FALSE,
+  main = "Hierarchical Clustering of AML Samples",
+  xlab = "Samples",
+  sub = "")
 ```
 
 ```{r}
@@ -176,3 +174,19 @@ print(cluster_eln_df,
 ```
 
 The identified clusters did not show a clear correspondence with ELN risk groups. This suggests that the expression-based clusters capture biological variation that extends beyond the information represented by ELN classification.
+
+```{r}
+#| echo: false
+
+results_dir <- here("results")
+
+ggsave(
+  file.path(
+    results_dir,
+    "08_heatmap.png"
+  ),
+  plot = heatmap_plot,
+  width = 8,
+  height = 6,
+  dpi = 300)
+```
