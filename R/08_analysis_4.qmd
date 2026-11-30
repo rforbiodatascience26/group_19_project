@@ -168,10 +168,10 @@ The identified clusters did not show a clear correspondence with ELN risk groups
 ```{r}
 #| echo: false
 
-results_dir <- here("results")
+images_dir <- here("doc", "images")
 
-ggsave(file.path(results_dir,
-    "08_heatmap.png"),
+ggsave(file.path(images_dir,
+            "08_heatmap.png"),
   plot = heatmap_plot,
   width = 8,
   height = 6,
@@ -180,9 +180,8 @@ ggsave(file.path(results_dir,
 
 ```{r}
 #| echo: false
-
-png(
-  filename = file.path(results_dir,
+png(filename = file.path(
+    images_dir,
     "08_hierarchical_clustering.png"),
   width = 1200,
   height = 800,
