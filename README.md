@@ -13,7 +13,7 @@ The data used in this project was collected from the National Cancer Institute -
 
 The basis of this decision was primarily to ensure the cases shared the same workflow, assay, and primary diagnosis, that is, STAR - Counts, RNAseq, and acute myeloid leukemia with mutated NPM1. Additionally, only open-access files were selected.
 
-A manifest for the selected cases and files is provided in /doc. The pipeline downloads each file automatically via the TCGAbiolinks package, they can, however, be retrieved manually via the GDC Data Portal/Data Transfer Tool by uploading the manifest IDs.
+A manifest for the selected cases and files is provided in /doc. The pipeline downloads each file automatically via GDC query and TCGAbiolinks package, they can, however, be retrieved manually via the GDC Data Portal/Data Transfer Tool by uploading the manifest IDs.
 
 # Declaration of AI Use
 
