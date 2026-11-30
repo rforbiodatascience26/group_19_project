@@ -81,12 +81,28 @@ BEATAML1.0-COHORT/
 
 ## Pipeline
 
-
 ![](images/pipeline_draft2.png){fig-alt="Illustration of pipeline"}
 
 <!--# ---------------------------------------------------------------------- -->
 
 <!--# SLIDE 4--------------------------------------------------------------- -->
+
+<!--# ---------------------------------------------------------------------- -->
+
+## Augmenting and finding gene lengths
+
+::: {style="font-size: 0.80em;"}
+Fetching gene lengths from GENCODE v36
+Filtering, grouping, arranging etc...
+Using blocks for keeping track of uninterrupted exons
+Each exon is assigned a block id using (`cumsum()`) and merged exon/block lengths are calculated
+Sum these block lengths, grouping by gene and chromosome to find gene length
+New dataframe = gene_lengths
+:::
+
+<!--# ---------------------------------------------------------------------- -->
+
+<!--# SLIDE 5--------------------------------------------------------------- -->
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -121,24 +137,6 @@ BEATAML1.0-COHORT/
 
 :::
 :::::
-
-
-<!--# ---------------------------------------------------------------------- -->
-
-<!--# SLIDE 5--------------------------------------------------------------- -->
-
-<!--# ---------------------------------------------------------------------- -->
-
-## Augmenting and finding gene lengths
-
-::: {style="font-size: 0.80em;"}
-Fetching gene lengths from GENCODE v36
-Filtering, grouping, arranging etc...
-Using blocks for keeping track of uninterrupted exons
-Each exon is assigned a block id using (`cumsum()`) and merged exon/block lengths are calculated
-Sum these block lengths, grouping by gene and chromosome to find gene length
-New dataframe = gene_lengths
-:::
 
 <!--# ---------------------------------------------------------------------- -->
 
