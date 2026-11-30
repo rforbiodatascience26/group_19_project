@@ -95,7 +95,7 @@ results_dir <- here("results")
 
 ggsave(file.path(results_dir, 
                  "07_pca_sex_plot.png"),
-  plot = pca_1234_plot,
+  plot = pca_plot,
   width = 8,
   height = 6,
   dpi = 300)
