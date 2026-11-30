@@ -164,11 +164,38 @@ Text on my new page
 
 <!--# ---------------------------------------------------------------------- -->
 
-## New page
+## Unsupervised Clustering Analysis
 
-Text on my new page
+::::: columns
 
-![](images/03_key_plot_1.png){fig-alt="This is a plot"}
+::: {.column width="35%"}
+
+<div style="font-size:75%;">
+
+**Method**
+
+- Top 25 variable genes
+- Hierarchical clustering
+
+**Results**
+
+- 3 clusters identified
+- Expression heterogeneity
+- No clear ELN separation
+
+</div>
+
+![](../results/08_hierarchical_clustering.png){width=100%}
+
+:::
+
+::: {.column width="65%"}
+
+![](../results/08_heatmap.png){width=85%}
+
+:::
+:::::
+
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -176,11 +203,13 @@ Text on my new page
 
 <!--# ---------------------------------------------------------------------- -->
 
-## New page
+## Discussion
 
-Text on my new page
+- Limited differential expression by clinical variables
+- Weak association between expression patterns and ELN risk
+- Expression-based clusters emerged independently of ELN classification
+- Additional biological factors may contribute to AML heterogeneity
 
-![](images/03_key_plot_1.png){fig-alt="This is a plot"}
 
 <!--# ---------------------------------------------------------------------- -->
 
