@@ -14,10 +14,13 @@ Data is from Genomic Data Commons made available at National Cancer Institute
 
 <https://portal.gdc.cancer.gov/>
 
+-	We have used Cohort Builder to create the dataset.
+
+-	67 patients with Acute myeloid leukemia (AML) and a mutation in NPM1 gene. 
+
 -   Reason behind selecting dataset
     -   Wanted to emulate the data wrangling process that tidyverse excels at
     -   Not because it was suitable for later RNA-seq
--   What the dataset contains
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -30,7 +33,9 @@ Data is from Genomic Data Commons made available at National Cancer Institute
 ::::: columns
 ::: {.column width="50%"}
 -   Directory structure with each sample in own directory
--   In order to run RNA-seq later, we needed to combine the raw count matrices  with the clinical meta data, through a third mapping frame.
+-   In order to run RNA-seq later, we needed to combine the **raw count matrices**  
+with the **clinical meta data**, through a third **mapping frame**.
+-	To calculate Transcripts Per Million we also have a datafile containing gene lengths
 :::
 
 ::: {.column width="50%" style="font-size: 0.65em;"}
@@ -66,7 +71,7 @@ BEATAML1.0-COHORT/
 
 <!--# ---------------------------------------------------------------------- -->
 
-<!--# SLIDE 3---------------------------------------------------------------- -->
+<!--# SLIDE 3--------------------------------------------------------------- -->
 
 <!--# ---------------------------------------------------------------------- -->
 
