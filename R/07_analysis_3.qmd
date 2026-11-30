@@ -60,7 +60,7 @@ augment_df_wider <- augment_df |>
 ```{r}
 pca <- prcomp(t(augment_df_wider),
               center = TRUE,
-              scale = TRUE)
+              scale = FALSE)
 
 var_explained <- (pca$sdev^2) / sum(pca$sdev^2)
 

@@ -132,9 +132,6 @@ volcano_plot <- model_eln_df |>
   geom_hline(yintercept = -log10(0.05), 
              linetype = "dashed", 
              color = "gray60") +
-  geom_vline(xintercept = c(-1, 1), 
-             linetype = "dashed", 
-             color = "gray60") +
   geom_text_repel(aes(label = label),
                   color = "black",
                   size = 3.5,
@@ -176,6 +173,8 @@ pval_dist_plot <- model_eln_df |>
 pval_dist_plot
 ```
 
+Similar to the vital status analysis, we plot the distribution of raw p-values from the ELN classification DEA. Again, there is no peak near 0, which otherwise would have indicated a large, near-global transcriptomic shift across the ELN conditions. Instead, there are only a few genes with very low p-values, which indicates that the transcriptional differences between the states are bound to the small subset of strongly differentially expressed genes identified above in the volcano plot.
+
 ```{r}
 #| echo: false
 results_dir <- here("results")
@@ -203,7 +202,7 @@ ggsave(file.path(results_dir,
 
 ### Multivariate linear model to adjust for confounders
 
-We test whether the significant genes found in the ELN risk classification analysis remain significant after adjusting for sex. The adjustment is obtained by the addition of a linear term accounting for sex in the linear model. We apply the same pipeline as above.
+We test whether the significant genes found in the ELN risk classification analysis remain significant after adjusting for sex. The adjustment is obtained by the addition of a linear term accounting for the potential confounder in the linear model. We apply the same pipeline as above.
 
 ```{r}
 eln_sig <- model_eln_df |> 
@@ -267,7 +266,7 @@ cat("Gene remained significant after adjusting for confounder:\n")
 eln_model_sig == eln_model_conf_sig
 ```
 
-Only a single gene, SCN5A, remains signifcant after adjusting for sex.
+3 genes remain signifcant after adjusting for the sex, these remain with a very high signal.
 
 We combine the two models to visually compare the volcano plots and observe the effect of the confounder adjustment.
 
@@ -291,13 +290,10 @@ volcano_comparison_plot <- volcano_combined_df |>
              linetype = "dashed", 
              color = "gray60",
              alpha = 0.5) +
-  geom_vline(xintercept = c(-1, 1), 
-             linetype = "dashed", 
-             color = "gray60") +
   geom_text_repel(aes(label = label),
                   color = "black",
                   size = 3.5,
-                  max.overlaps = 15,
+                  max.overlaps = Inf,
                   na.rm = TRUE) +
   scale_color_manual(values = c("FALSE" = "steelblue", 
                                 "TRUE" = "maroon"),
@@ -305,6 +301,7 @@ volcano_comparison_plot <- volcano_combined_df |>
                                 "TRUE" = "q-value < 0.05")) +
   facet_wrap(~ model, ncol = 2) +
   labs(title = "Genes associated with ELN classification of AML patients",
+       subtitle = "(Favorable vs Adverse)",
        x = expression(log[2] ~ "Fold Change"),
        y = expression("-" ~ log[10] ~ "(q-value)"),
        caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)",

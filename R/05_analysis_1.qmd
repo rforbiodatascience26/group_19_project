@@ -133,7 +133,7 @@ volcano_plot <- model_vital_df |>
              color = p.adj < 0.05)) +
   geom_point(alpha = 0.6, 
              size = 1.8) +
-  geom_vline(xintercept = c(-1, 1), 
+  geom_hline(yintercept = -log10(0.05), 
              linetype = "dashed", 
              color = "gray60") +
   geom_text_repel(aes(label = label),
@@ -146,7 +146,7 @@ volcano_plot <- model_vital_df |>
                      labels = c("FALSE" = "Not significant", 
                                 "TRUE" = "q-value < 0.05")) +
   labs(title = "Genes associated with vital status in ALM patients",
-       subtitle = "Genes in red are significant after FDR adjustment",
+       subtitle = "(Alive vs Dead)",
        x = expression(log[2] ~ "Fold Change"),
        y = expression("-" ~ log[10] ~ "(q-value)"),
        caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)",
@@ -168,6 +168,7 @@ pval_dist_plot <- model_vital_df |>
   geom_hline(yintercept = 0,
              color = "black") +
   labs(title = "Distribution of raw p-values from DEA on vital status",
+       subcaption = "(Alive vs Dead)",
     x = "Raw p-value",
     y = "Number of genes",
     caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)") +
@@ -177,7 +178,7 @@ pval_dist_plot <- model_vital_df |>
 pval_dist_plot
 ```
 
-Plotting the distribution of the raw p-values indicate whether we may have obtained some signal from the DEA, but lacked the statistical power with our sample size (n = 75) to push the FDR adjusted values across the signficance treshold. This would have appeared as a right-skewed plot, peaking towards 0, however this is not the case, and the distribution shows a close-to-uniform distribution, displaying the lack of any signal in the DEA and consolidates the transcriptomic homogeneity between the conditions.
+Plotting the distribution of the raw p-values indicates whether we may have obtained some signal from the DEA, but lacked the statistical power with our sample size (n = 67) to push the FDR-adjusted values across the significance threshold. This would have appeared as a sharp peak towards 0, however, we only observe a slight right-skewed slope with a smaller group of genes having modest p-values (in the range 0.05–0.25) and no clear peak at 0. This reflects the lack of any clear signal on an FDR level and consolidates the transcriptomic homogeneity between the vital status groups.
 
 ```{r}
 #| echo: false
