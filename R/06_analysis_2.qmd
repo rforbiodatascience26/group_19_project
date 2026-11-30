@@ -105,14 +105,15 @@ forest_plot <- model_eln_df |>
                     xmax = conf.high),
                 width = 0.2) +
   geom_point(size = 3) +
-  labs(title = "Differentially expressed genes associated with ELN classification of ALM patients",
+  labs(title = "Genes associated with ELN classification of ALM patients",
        subtitle = "15 genes with lowest q-values",
        x = expression(log[2] ~ "Fold Change (95% CI)"),
        y = NULL,
        caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)",
        color = "q-value (5%)") +
   theme_minimal(base_size = 12) +
-  theme(panel.grid.minor = element_blank())
+  theme(panel.grid.minor = element_blank(),
+        plot.background = element_rect(fill = "white", color = NA))
 
 forest_plot
 ```
@@ -143,14 +144,15 @@ volcano_plot <- model_eln_df |>
                                 "TRUE" = "maroon"),
                      labels = c("FALSE" = "Not significant", 
                                 "TRUE" = "q-value < 0.05")) +
-  labs(title = "Differentially expressed genes associated with ELN classification of ALM patients",
+  labs(title = "Genes associated with ELN classification of ALM patients",
        subtitle = "Genes in red are significant after FDR adjustment",
        x = expression(log[2] ~ "Fold Change"),
        y = expression("-" ~ log[10] ~ "(q-value)"),
        caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)",
        color = NULL) +
   theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme(legend.position = "top",
+        plot.background = element_rect(fill = "white", color = NA))
 
 volcano_plot
 ```
@@ -168,7 +170,8 @@ pval_dist_plot <- model_eln_df |>
     x = "Raw p-value",
     y = "Number of genes",
     caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)") +
-  theme_minimal(base_size = 12)
+  theme_minimal(base_size = 12) +
+  theme(plot.background = element_rect(fill = "white", color = NA))
 
 pval_dist_plot
 ```

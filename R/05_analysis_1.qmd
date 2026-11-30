@@ -116,7 +116,9 @@ forest_plot <- model_vital_df |>
        y = NULL,
        color = "q-value (5%)") +
   theme_minimal(base_size = 12) +
-  theme(panel.grid.minor = element_blank())
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(),
+        plot.background = element_rect(fill = "white", color = NA))
 
 forest_plot
 ```
@@ -150,7 +152,8 @@ volcano_plot <- model_vital_df |>
        caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)",
        color = NULL) +
   theme_minimal(base_size = 12) +
-  theme(legend.position = "top")
+  theme(legend.position = "top",
+        plot.background = element_rect(fill = "white", color = NA))
 
 volcano_plot
 ```
@@ -168,7 +171,8 @@ pval_dist_plot <- model_vital_df |>
     x = "Raw p-value",
     y = "Number of genes",
     caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)") +
-  theme_minimal(base_size = 12)
+  theme_minimal(base_size = 12) +
+  theme(plot.background = element_rect(fill = "white", color = NA))
 
 pval_dist_plot
 ```
