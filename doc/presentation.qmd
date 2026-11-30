@@ -1,19 +1,44 @@
 ---
-title: "Presentation"
-format: revealjs
+title: "Group 19"
+format:
+  revealjs:
+    embed-resources: true
+    slide-number: true
+    footer: "r4bds - group 19 - 2026"
 editor: visual
 ---
 
-## Quarto
 
-Quarto enables you to weave together content and executable code into a finished presentation. To learn more about Quarto presentations see <https://quarto.org/docs/presentations/>.
+<!--# ---------------------------------------------------------------------- -->
+<!--# SLIDE ---------------------------------------------------------------- -->
+<!--# ---------------------------------------------------------------------- -->
+
+## Data
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+
+Data is from Genomic Data Commons made available at National Cancer Institute
+
+<https://portal.gdc.cancer.gov/>
+
+
+<!--# ---------------------------------------------------------------------- -->
+<!--# SLIDE ---------------------------------------------------------------- -->
+<!--# ---------------------------------------------------------------------- -->
 
 ## Bullets
 
 When you click the **Render** button a document will be generated that includes:
 
--   Content authored with markdown
--   Output from executable code
+- Content authored with markdown
+- Output from executable code
+
+<!--# ---------------------------------------------------------------------- -->
+<!--# SLIDE ---------------------------------------------------------------- -->
+<!--# ---------------------------------------------------------------------- -->
 
 ## Code
 
@@ -22,6 +47,10 @@ When you click the **Render** button a presentation will be generated that inclu
 ```{r}
 1 + 1
 ```
+
+<!--# ---------------------------------------------------------------------- -->
+<!--# SLIDE ---------------------------------------------------------------- -->
+<!--# ---------------------------------------------------------------------- -->
 
 ## New page
 
