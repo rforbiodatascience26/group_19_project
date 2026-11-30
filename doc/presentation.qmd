@@ -199,13 +199,13 @@ Text on my new page
 
 </div>
 
-![](../results/08_hierarchical_clustering.png){width=100%}
+![](images/08_hierarchical_clustering.png){width=100%}
 
 :::
 
 ::: {.column width="65%"}
 
-![](../results/08_heatmap.png){width=85%}
+![](images/08_heatmap.png){width=85%}
 
 :::
 :::::
