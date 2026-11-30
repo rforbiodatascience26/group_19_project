@@ -87,12 +87,51 @@ Text on my new page
 
 <!--# ---------------------------------------------------------------------- -->
 
+## Differential Expression Analysis {style="font-size: 0.75em;"}
 
-## Initial Exploratory Analysis
+::: {style="font-size: 0.80em;"}
+To demonstrate use of functional application (`purrr`)  of statistical models (```stats```) and extraction of statistic (```broom```) for analysis and visualizations
+:::
 
--   To surface varational structures in the datascape
--   Hierarchical clustering
--   PCA
+:::: {.columns}
+::: {.column width="50%"}
+![](images/07_pca_sex_plot.png){height="350px" fig-align="center"}
+:::
+
+::: {.column width="50%"}
+![](images/05_vital_volcano_plot.png){height="350px" fig-align="center"}
+:::
+
+::: {style="font-size: 0.9em; margin-top: -20px;" .column width="50%"}
+```{r}
+#| echo: true
+#| eval: false
+
+pca_fit <- augment_df_wider |>
+  t() |>
+  prcomp(center = TRUE, 
+         scale. = FALSE)
+
+pct_var <- pca_fit |>
+  tidy(matrix = "pcs") |>
+  pull(percent) * 100
+```
+:::
+
+::: {style="font-size: 0.9em; margin-top: -20px;" .column width="50%"}
+```{r}
+#| echo: true
+#| eval: false
+pca_plot <- pca_fit |>
+  augment(data = pca_meta) |>
+  ggplot(aes(x = .fittedPC1, 
+             y = .fittedPC2, 
+             color = sex_at_birth)) +
+  ...
+```
+:::
+
+::::
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -100,17 +139,22 @@ Text on my new page
 
 <!--# ---------------------------------------------------------------------- -->
 
-## Differential Expression Analysis - Application {style="font-size: 0.75em;"}
+## Differential Expression Analysis - Results {style="font-size: 0.75em;"}
 
-::: {style="font-size: 0.65em;"}
-- Functional statistical modelling (`purrr`) per gene and statistic extraction (`broom`) for visualization.
+:::: {.columns}
+::: {.column width="50%"}
+![](images/06_pval_dist_plot.png){height="400px" fig-align="center"}
 :::
+
+::: {.column width="50%"}
+![](images/06_volcano_comparison_plot.png){height="400px" fig-align="center"}
+:::
+::::
 
 ::: {style="font-size: 0.9em;"}
 ```{r}
 #| echo: true
 #| eval: false
-
 eln_confounder_df |> 
   mutate(model_object = map(.x = data,
                             .f = ~ lm(formula = log2_tpm ~ eln_risk_classification + sex_at_birth,
@@ -119,26 +163,6 @@ eln_confounder_df |>
                                  .f = ~ tidy(x = .x,
                                              conf.int = TRUE)))
 ```
-:::
-
-![ ](../results/06_volcano_comparison_plot.png){height="380px" width="500px" fig-align="center"}
-
-<!--# ---------------------------------------------------------------------- -->
-
-<!--# SLIDE 6--------------------------------------------------------------- -->
-
-<!--# ---------------------------------------------------------------------- -->
-
-## Differential Expression Analysis - Results {style="font-size: 0.75em;"}
-
-::: {layout="[[1,1], [1,1]]" style="gap: 5px;"}
-![](../results/05_vital_volcano_plot.png){height="210px" style="margin: 0;"}
-
-![](../results/06_eln_volcano_plot.png){height="210px" style="margin: 0;"}
-
-![](../results/05_pval_dist_plot.png){height="210px" style="margin: 0;"}
-
-![](../results/06_pval_dist_plot.png){height="210px" style="margin: 0;"}
 :::
 
 <!--# ---------------------------------------------------------------------- -->
