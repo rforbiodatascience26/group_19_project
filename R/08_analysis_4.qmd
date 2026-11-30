@@ -5,7 +5,9 @@ format:
     embed-resources: true
 editor: visual
 ---
+
 ### Load environment
+
 ```{r}
 #| message: false
 #| warning: false
@@ -15,7 +17,6 @@ library("readr")
 ```
 
 ## Unsupervised clustering analysis
-
 
 ```{r}
 data_dir <- here("data")
@@ -64,7 +65,6 @@ cluster_df <- heatmap_df |>
               values_from = log2_tpm)
 ```
 
-
 ```{r}
 sample_ids <- cluster_df$sample_id
 
@@ -76,7 +76,6 @@ rownames(cluster_matrix) <- sample_ids
 
 sample_dist <- dist(cluster_matrix)
 ```
-
 
 The purpose of clustering is to answer the question: "Do the expression data naturally divide the patients into groups?" We are not using any prior knowledge about risk groups or outcomes. Instead, we let the data determine which samples are most similar to each other and investigate whether meaningful patient subgroups emerge.
 
@@ -97,33 +96,25 @@ plot(sample_cluster,
      main = "Hierarchical clustering of AML samples", 
      xlab = "Samples", 
      sub = "")
-dev.off()
-
 ```
 
 #### Visualizations
 
 ```{r}
-heatmap_plot <- ggplot(
-  heatmap_df,
-  aes(
-    x = sample_id,
+heatmap_plot <- ggplot(heatmap_df,
+  aes(x = sample_id,
     y = gene_name,
-    fill = log2_tpm
-  )
-) +
+    fill = log2_tpm)) +
   geom_tile() +
   scale_fill_viridis_c() +
-  labs(
-    title = "Heatmap of Top 25 Most Variable Genes",
+  labs(title = "Heatmap of Top 25 Most Variable Genes",
     subtitle = "(BeatAML1.0-COHORT)",
     x = "Samples",
     y = "Genes",
     fill = "log2 TPM"
   ) +
   theme_minimal(base_size = 12) +
-  theme(
-    axis.text.x = element_blank(),
+  theme(axis.text.x = element_blank(),
     axis.ticks.x = element_blank())
 heatmap_plot
 ```
@@ -131,8 +122,7 @@ heatmap_plot
 The heatmap revealed substantial variation in gene expression across AML samples. Several genes showed marked differences in expression between subsets of patients, supporting the presence of biological heterogeneity within the cohort
 
 ```{r}
-plot(
-  sample_cluster,
+plot(sample_cluster,
   labels = FALSE,
   main = "Hierarchical Clustering of AML Samples",
   xlab = "Samples",
@@ -180,11 +170,8 @@ The identified clusters did not show a clear correspondence with ELN risk groups
 
 results_dir <- here("results")
 
-ggsave(
-  file.path(
-    results_dir,
-    "08_heatmap.png"
-  ),
+ggsave(file.path(results_dir,
+    "08_heatmap.png"),
   plot = heatmap_plot,
   width = 8,
   height = 6,
