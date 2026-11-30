@@ -61,9 +61,9 @@ BEATAML1.0-COHORT/
 
 <!--# ---------------------------------------------------------------------- -->
 
-## New page
+## Data augmentation and methods
 
-Text on my new page
+Filtering by gene/sample
 
 ![](images/03_key_plot_1.png){fig-alt="This is a plot"}
 
