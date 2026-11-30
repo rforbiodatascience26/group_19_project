@@ -92,7 +92,7 @@ vital_status_age_groups_plot <- describe_df |>
            alpha = 0.5) +
   scale_fill_manual(name = "Vital status", 
                     values = c("Alive" = "forestgreen", 
-                               "Dead" = "firebrick",
+                               "Dead" = "maroon",
                                "Unknown" = "grey70")) +
   geom_hline(yintercept = 0) +
   labs(title = "Vital status by age group", 
@@ -124,7 +124,7 @@ vital_status_eln_plot <- describe_df |>
            alpha = 0.5) +
   scale_fill_manual(name = "Vital status", 
                     values = c("Alive" = "forestgreen", 
-                               "Dead" = "firebrick",
+                               "Dead" = "maroon",
                                "Unknown" = "grey70")) +
   geom_hline(yintercept = 0) +
   labs(title = "Vital status by European LeukemiaNet risk classification", 
@@ -161,7 +161,7 @@ sample_type_plot <- describe_df |>
   ggplot(aes(x = reorder(sample_type, 
                          n), 
              y = n)) +
-  geom_col(fill = "firebrick",
+  geom_col(fill = "maroon",
            colour = "black",
            alpha = 0.5) +
   geom_text(aes(label = n), 

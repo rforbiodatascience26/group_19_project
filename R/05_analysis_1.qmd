@@ -160,12 +160,17 @@ pval_dist_plot <- model_vital_df |>
   ggplot(aes(x = p.value)) +
   geom_histogram(bins = 30, 
                  fill = "steelblue", 
-                 color = "white") +
-  labs(title = "Distribution of raw p-values from DEA",
+                 color = "black",
+                 alpha = 0.5) +
+  geom_hline(yintercept = 0,
+             color = "black") +
+  labs(title = "Distribution of raw p-values from DEA on vital status",
     x = "Raw p-value",
     y = "Number of genes",
     caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)") +
   theme_minimal(base_size = 12)
+
+pval_dist_plot
 ```
 
 Plotting the distribution of the raw p-values indicate whether we may have obtained some signal from the DEA, but lacked the statistical power with our sample size (n = 75) to push the FDR adjusted values across the signficance treshold. This would have appeared as a right-skewed plot, peaking towards 0, however this is not the case, and the distribution shows a close-to-uniform distribution, displaying the lack of any signal in the DEA and consolidates the transcriptomic homogeneity between the conditions.

@@ -156,6 +156,24 @@ volcano_plot
 ```
 
 ```{r}
+pval_dist_plot <- model_eln_df |>
+  ggplot(aes(x = p.value)) +
+  geom_histogram(bins = 30, 
+                 fill = "steelblue", 
+                 color = "black",
+                 alpha = 0.5) +
+  geom_hline(yintercept = 0,
+             color = "black") +
+  labs(title = "Distribution of raw p-values from DEA on ELN classification",
+    x = "Raw p-value",
+    y = "Number of genes",
+    caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)") +
+  theme_minimal(base_size = 12)
+
+pval_dist_plot
+```
+
+```{r}
 #| echo: false
 results_dir <- here("results")
 ggsave(file.path(results_dir, 
@@ -171,6 +189,13 @@ ggsave(file.path(results_dir,
   width = 8,
   height = 6,
   dpi = 300)
+
+ggsave(file.path(results_dir, 
+                 "06_pval_dist_plot.png"),
+       plot = pval_dist_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 ```
 
 ### Multivariate linear model to adjust for confounders
