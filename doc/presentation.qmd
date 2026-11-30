@@ -59,11 +59,10 @@ BEATAML1.0-COHORT/
 
 <!--# ---------------------------------------------------------------------- -->
 
-## Data augmentation and methods
+## Data augmentation and pipeline
 
-Filtering by gene/sample
 
-![](images/03_key_plot_1.png){fig-alt="This is a plot"}
+![](images/pipeline_draft2.png){fig-alt="Illustration of pipeline"}
 
 <!--# ---------------------------------------------------------------------- -->
 
