@@ -78,8 +78,7 @@ We use left_join as this adds additional information (variables) for each observ
 ```{r}
 meta_df <- sample_map_clean |> 
   left_join(clinical_clean,
-            by = join_by(submitter_id)) |> 
-  distinct(submitter_id, .keep_all = TRUE)
+            by = join_by(submitter_id))
 ```
 
 #### Merge metadata and gene lengths with count matrix
