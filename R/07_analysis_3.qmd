@@ -64,7 +64,7 @@ pca <- prcomp(t(augment_df_wider),
 
 var_explained <- (pca$sdev^2) / sum(pca$sdev^2)
 
-pca_plot <- pca$x |>
+pca_12_plot <- pca$x |>
   as.data.frame() |> 
   rownames_to_column(var = "sample_id") |> 
   select(sample_id, PC1, PC2) |> 
@@ -79,6 +79,24 @@ pca_plot <- pca$x |>
                    var_explained[1] * 100),
        y = sprintf("PC2 (%.1f%%)", 
                    var_explained[2] * 100),
+       color = "Sex") +
+  scale_color_manual(values = c("male" = "steelblue",
+                               "female" = "maroon")) +
+  theme_minimal(base_size = 12)
+
+pca_34_plot <- pca$x |>
+  as.data.frame() |> 
+  rownames_to_column(var = "sample_id") |> 
+  select(sample_id, PC3, PC4) |> 
+  ggplot(mapping = aes(x = PC3,
+                       y = PC4,
+                       color = pca_meta$sex_at_birth)) +
+  geom_point(size = 2.5, 
+             alpha = 0.8) +
+       labs(x = sprintf("PC3 (%.1f%%)", 
+                   var_explained[3] * 100),
+       y = sprintf("PC4 (%.1f%%)", 
+                   var_explained[4] * 100),
        color = "Sex") +
   scale_color_manual(values = c("male" = "steelblue",
                                "female" = "maroon")) +
