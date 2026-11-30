@@ -29,14 +29,6 @@ describe_df <- read_tsv(file = file.path(data_dir,
                         show_col_types = FALSE)
 ```
 
-### Workaround for age_at_diagnosis
-
-```{r}
-describe_df <- describe_df |>
-  mutate(age_years = round(age_at_diagnosis / 365.25,
-                                  digits = 1))
-```
-
 ## Dataset overview
 
 ```{r}
@@ -84,53 +76,43 @@ describe_df |>
 ```
 
 ```{r}
-age_groups <- describe_df |> 
+vital_status_age_groups_plot <- describe_df |> 
   distinct(sample_id, 
            .keep_all = TRUE) |>
-  mutate(Age_group = cut(
-    x = age_years,
-    breaks = seq(from = 0,
-                 to = 100,
-                 by = 10))) |> 
+  mutate(Age_group = cut(x = age_years, 
+                         breaks = seq(from = 0, 
+                                      to = 100, 
+                                      by = 10))) |> 
   drop_na(vital_status, Age_group) |> 
   count(vital_status, Age_group) |> 
   ggplot(aes(x = Age_group,
              y = n,
              fill = vital_status)) +
-  geom_col(position = position_dodge(
-    preserve = "single"),
-    colour = "black",
-    alpha = 0.5) +
+  geom_col(position = position_dodge(preserve = "single"), 
+           colour = "black", 
+           alpha = 0.5) +
+  scale_fill_manual(name = "Vital status", 
+                    values = c("Alive" = "forestgreen", 
+                               "Dead" = "firebrick",
+                               "Unknown" = "grey70")) +
   geom_hline(yintercept = 0) +
+  labs(title = "Vital status by age group", 
+       caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)",
+       y = "Count",
+       x = "Age group") +
   theme_minimal() +
   theme(legend.position = "bottom",
         panel.grid.major.x = element_blank(),
-        axis.text.x = element_text(vjust = 5))
+        axis.text.x = element_text(vjust = 5),
+        plot.caption = element_text(size = 8, 
+                                    hjust = 1,
+                                    vjust = 1))
 
-age_groups
-
-ggsave(file.path(results_dir, 
-                 "03_age_groups.png"), 
-       plot = age_groups, 
-       width = 8, 
-       height = 6, 
-       dpi = 300)
+vital_status_age_groups_plot
 ```
 
 ```{r}
-describe_df |>
-  distinct(sample_id, 
-           .keep_all = TRUE) |>
-  mutate(Gender = factor(sex_at_birth),
-         vital_status = factor(vital_status),
-         eln_risk_classification = factor(eln_risk_classification),
-         race = factor(race)) |>
-  table1(x = formula(~ vital_status + eln_risk_classification + race | Gender),
-         data = _)
-```
-
-```{r}
-describe_df |> 
+vital_status_eln_plot <- describe_df |> 
   distinct(sample_id, 
            .keep_all = TRUE) |>
   drop_na(eln_risk_classification) |> 
@@ -138,32 +120,68 @@ describe_df |>
   ggplot(aes(x = eln_risk_classification,
              y = n,
              fill = vital_status)) +
-  geom_col(position = position_dodge(
-    preserve = "single"),
-    colour = "black",
-    alpha = 0.5) +
+  geom_col(position = position_dodge(preserve = "single"), 
+           colour = "black", 
+           alpha = 0.5) +
+  scale_fill_manual(name = "Vital status", 
+                    values = c("Alive" = "forestgreen", 
+                               "Dead" = "firebrick",
+                               "Unknown" = "grey70")) +
   geom_hline(yintercept = 0) +
+  labs(title = "Vital status by European LeukemiaNet risk classification", 
+       caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)",
+       y = "Count",
+       x = "European LeukemiaNet risk classification") +
   theme_minimal() +
   theme(legend.position = "bottom",
         panel.grid.major.x = element_blank(),
-        axis.text.x = element_text(vjust = 5))
+        axis.text.x = element_text(vjust = 5),
+        plot.caption = element_text(size = 8, 
+                                    hjust = 1,
+                                    vjust = 1))
+
+vital_status_eln_plot
 ```
 
 ```{r}
-describe_df |>
-  distinct(sample_id, vital_status) |>
-ggplot(aes(x = vital_status)) +
-  geom_bar()
-```
-
-```{r}
-describe_df |>
+sample_type_plot <- describe_df |>
   distinct(sample_id, sample_type) |>
   count(sample_type) |>
-  ggplot(aes(x = reorder(sample_type, n),
-           y = n)) +
-    geom_col() +
-    coord_flip()
+  mutate(sample_type = 
+           recode(sample_type, 
+                  "Blood Derived Cancer - Peripheral Blood" = 
+                    "Blood-derived\nPeripheral blood", 
+                  "Primary Blood Derived Cancer - Bone Marrow" = 
+                    "Primary\nBone marrow", 
+                  "Primary Blood Derived Cancer - Peripheral Blood" = 
+                    "Primary\nPeripheral blood", 
+                  "Recurrent Blood Derived Cancer - Bone Marrow" = 
+                    "Recurrent\nBone marrow", 
+                  "Recurrent Blood Derived Cancer - Peripheral Blood" = 
+                    "Recurrent\nPeripheral blood")) |>
+  ggplot(aes(x = reorder(sample_type, 
+                         n), 
+             y = n)) +
+  geom_col(fill = "firebrick",
+           colour = "black",
+           alpha = 0.5) +
+  geom_text(aes(label = n), 
+            hjust = 1.2, 
+            colour = "white", 
+            fontface = "bold") +
+  geom_hline(yintercept = 0) +
+  geom_vline(xintercept = 0) +
+  coord_flip() +
+  labs(title = "Distribution of sample types", 
+       x = NULL, 
+       y = "Count", 
+       caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)") +
+  theme_minimal() +
+  theme(panel.grid.major.y = element_blank(), 
+        panel.grid.minor = element_blank(), 
+        axis.text.y = element_text(hjust = 0))
+
+sample_type_plot
 ```
 
 #### QC on estimated TPM
@@ -172,4 +190,29 @@ We compare our estimated TPM to the TPM from the study, in order to verify the a
 
 ```{r}
 all(describe_df$tpm_unstranded == describe_df$tpm_estimate)
+```
+
+```{r}
+#| echo: false
+
+ggsave(file.path(results_dir, 
+                 "03_vital_status_age_groups.png"), 
+       plot = vital_status_age_groups_plot, 
+       width = 8, 
+       height = 6, 
+       dpi = 300)
+
+ggsave(file.path(results_dir, 
+                 "03_vital_status_eln.png"),
+       plot = vital_status_eln_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
+
+ggsave(file.path(results_dir, 
+                 "03_sample_type.png"),
+       plot = sample_type_plot,
+       width = 8,
+       height = 6,
+       dpi = 300)
 ```
