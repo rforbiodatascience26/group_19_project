@@ -75,9 +75,7 @@ clinical_clean <- clinical_raw |>
          sex_at_birth,
          eln_risk_classification,
          primary_diagnosis,
-         age_at_diagnosis,
-         race,
-         ethnicity)
+         age_at_diagnosis)
 ```
 
 ## Write data file

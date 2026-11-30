@@ -35,9 +35,13 @@ n_samples <- n_distinct(describe_df$sample_id)
 n_genes <- n_distinct(describe_df$gene_id)
 ```
 
-Our data set have `r n_samples` and each sample contains expression values of `r n_genes` gene isoforms.
+The data set is made in Cohort Builder at <https://portal.gdc.cancer.gov/analysis_page?app=CohortBuilder&tab=general> we have chosen to look at Acute myeloid leukemia sepcificali with a mutation in the gene nucleophosmin 1 (NPM1). "NPM1 is mutated in about 30–35% of adult acute myeloid leukemia" \[[Functions of the native NPM1 protein and its leukemic mutant](https://www.nature.com/articles/s41375-024-02476-4)\]
+
+Our data set have `r n_samples` samples, each sample contains expression values of `r n_genes` gene isoforms.
 
 ### NA values
+
+The number NA values in the data set
 
 ```{r}
 describe_df |>
