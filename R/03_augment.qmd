@@ -109,7 +109,7 @@ augment_df <- augment_df |>
 
 #### Select subset of genes to perform analysis on
 
-To allow for a lighter downstream analysis computationally, we subset the data so noninformative and nonexpressed genes are removed (we maintain genes with a TPM_unstranded of \>1 in 20% of the samples) and only expressed protein-coding genes are maintained.
+To allow for a lighter downstream analysis computationally, we subset the data so noninformative and nonexpressed genes are removed (we maintain genes with a TPM_estimate of \>1 in 20% of the samples) and only expressed protein-coding genes are maintained.
 
 ```{r}
 n_samples <- nrow(meta_df)
@@ -117,7 +117,7 @@ n_threshold <- n_samples %/% 5
 
 augment_df <- augment_df |> 
   group_by(gene_id) |> 
-  filter(sum(tpm_unstranded > 1) >= n_threshold & gene_type == "protein_coding") |> 
+  filter(sum(tpm_estimate > 1) >= n_threshold & gene_type == "protein_coding") |> 
   ungroup()
 ```
 
@@ -127,7 +127,7 @@ Centers expressions around 0 and allows for easier interpretability of fold chan
 
 ```{r}
 augment_df <- augment_df |> 
-  mutate(log2_tpm = log2(tpm_unstranded + 1)) |> 
+  mutate(log2_tpm = log2(tpm_estimate + 1)) |> 
   relocate(log2_tpm, 
            .before = submitter_id)
 ```
