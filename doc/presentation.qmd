@@ -93,10 +93,15 @@ BEATAML1.0-COHORT/
 
 ::: {style="font-size: 0.80em;"}
 Fetching gene lengths from GENCODE v36
+
 Filtering, grouping, arranging etc...
+
 Using blocks for keeping track of uninterrupted exons
+
 Each exon is assigned a block id using (`cumsum()`) and merged exon/block lengths are calculated
+
 Sum these block lengths, grouping by gene and chromosome to find gene length
+
 New dataframe = gene_lengths
 :::
 
