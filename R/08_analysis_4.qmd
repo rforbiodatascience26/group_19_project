@@ -85,12 +85,6 @@ sample_cluster <- hclust(sample_dist,
 ```
 
 ```{r}
-png(filename = here("results", 
-                    "08_hierarchical_clustering.png"), 
-    width = 1200, 
-    height = 800, 
-    type = "cairo")
-
 plot(sample_cluster, 
      labels = FALSE, 
      main = "Hierarchical clustering of AML samples", 
@@ -180,7 +174,10 @@ ggsave(file.path(images_dir,
 
 ```{r}
 #| echo: false
-png(filename = file.path(
+images_dir <- here("doc", "images")
+
+png(
+  filename = file.path(
     images_dir,
     "08_hierarchical_clustering.png"),
   width = 1200,
@@ -188,8 +185,10 @@ png(filename = file.path(
   type = "cairo")
 
 plot(sample_cluster,
-  labels = FALSE,
-  main = "Hierarchical Clustering of AML Samples",
-  xlab = "Samples",
-  sub = "")
+     labels = FALSE,
+     main = "Hierarchical Clustering of AML Samples",
+     xlab = "Samples",
+     sub = "")
+
+dev.off()
 ```
