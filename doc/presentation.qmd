@@ -13,10 +13,10 @@ Data is from Genomic Data Commons made available at National Cancer Institute
 
 <https://portal.gdc.cancer.gov/>
 
-- Reason behind selecting dataset
-   - Wanted to emulate the data wrangling process that tidyverse excels at
-   - Not because it was suitable for later RNA-seq
-- What the dataset contains
+-   Reason behind selecting dataset
+    -   Wanted to emulate the data wrangling process that tidyverse excels at
+    -   Not because it was suitable for later RNA-seq
+-   What the dataset contains
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -26,15 +26,14 @@ Data is from Genomic Data Commons made available at National Cancer Institute
 
 ## Data preparation
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
-- Directory structure with each sample in own directory
-- In order to run RNA-seq later, we needed to combine the raw count matrices with the clinical meta data, through a third mapping frame.
+-   Directory structure with each sample in own directory
+-   In order to run RNA-seq later, we needed to combine the raw count matrices  with the clinical meta data, through a third mapping frame.
 :::
 
 ::: {.column width="50%" style="font-size: 0.65em;"}
-```
+```         
 BEATAML1.0-COHORT/
 └── Transcriptome_Profiling/
     └── Gene_Expression_Quantification/
@@ -51,8 +50,7 @@ BEATAML1.0-COHORT/
 77 directories, 75 files
 ```
 :::
-
-::::
+:::::
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -86,9 +84,9 @@ Text on my new page
 
 ## Initial Exploratory Analysis
 
-- To surface varational structures in the datascape
-- Hierarchical clustering
-- PCA
+-   To surface varational structures in the datascape
+-   Hierarchical clustering
+-   PCA
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -96,15 +94,21 @@ Text on my new page
 
 <!--# ---------------------------------------------------------------------- -->
 
-## Differential Expression Analysis
+## Differential Expression Analysis {style="font-size: 0.75em;"}
 
-- In order to demonstrate a statistical modelling workflow using e.g. purr for the functional application of each model to each gene and broom for extraction of statistics for model analysis and further visualization.
+::: {style="font-size: 0.65em;"}
+-   Functional statistical modelling (`purrr`) per gene and statistic extraction (`broom`) for visualization.
+:::
 
-![](../results/05_vital_volcano_plot.png){fig-alt="Volcano plot from DEA on vital status"}
-![](../results/06_eln_volcano_plot.png){fig-alt="Volcano plot from DEA on ELN status"}
-![](../results/05_vital_forest_plot.png){fig-alt="Forest plot from DEA on vital status"}
-![](../results/06_eln_forest_plot.png){fig-alt="Forest plot from DEA on ELN status"}
+::: {layout-ncol="2"}
+![Vital Status — Volcano](../results/05_vital_volcano_plot.png){height="245px"}
 
+![ELN Status — Volcano](../results/06_eln_volcano_plot.png){height="245px"}
+
+![Vital Status — Forest](../results/05_vital_forest_plot.png){height="245px"}
+
+![ELN Status — Forest](../results/06_eln_forest_plot.png){height="245px"}
+:::
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -153,7 +157,6 @@ Text on my new page
 Text on my new page
 
 ![](images/03_key_plot_1.png){fig-alt="This is a plot"}
-<<<<<<< HEAD
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -184,5 +187,3 @@ Text on my new page
 <!--# SLIDE 10-------------------------------------------------------------- -->
 
 <!--# ---------------------------------------------------------------------- -->
-=======
->>>>>>> 9dad514811cb0be613639efba0925cb8762ac6e1
