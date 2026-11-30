@@ -110,8 +110,8 @@ forest_plot <- model_vital_df |>
                     xmax = conf.high),
                 width = 0.2) +
   geom_point(size = 3) +
-  labs(title = "Differentially Expressed Genes: Alive vs Dead vital status",
-       subtitle = "Genes of lowest q-value (BeatAML1.0-COHORT)",
+  labs(title = "Differentially expressed genes associated with vital status in ALM patients",
+       subtitle = "15 genes with lowest q-value",
        x = expression(log[2] ~ "Fold Change (95% CI)"),
        y = NULL,
        color = "q-value (5%)") +
@@ -124,11 +124,11 @@ forest_plot
 ```{r}
 volcano_plot <- model_vital_df |>
   mutate(neg_log10_p = -log10(p.adj),
-         label = if_else(p.adj < 0.05 & abs(estimate) > 1, 
+         label = if_else(p.adj < 0.05, 
                          gene_name, NA_character_)) |>
   ggplot(aes(x = estimate, 
              y = neg_log10_p, 
-             color = p.adj < 0.05 & abs(estimate) > 1)) +
+             color = p.adj < 0.05)) +
   geom_point(alpha = 0.6, 
              size = 1.8) +
   geom_vline(xintercept = c(-1, 1), 
@@ -143,10 +143,11 @@ volcano_plot <- model_vital_df |>
                                 "TRUE" = "maroon"),
                      labels = c("FALSE" = "Not significant", 
                                 "TRUE" = "q-value < 0.05")) +
-  labs(title = "Volcano Plot: Alive vs Dead vital status",
-       subtitle = "(BeatAML1.0-COHORT)",
+  labs(title = "Differentially expressed genes associated with vital status in ALM patients",
+       subtitle = "Genes in red are significant after FDR adjustment",
        x = expression(log[2] ~ "Fold Change"),
        y = expression("-" ~ log[10] ~ "(q-value)"),
+       caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)",
        color = NULL) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "top")
@@ -160,9 +161,10 @@ pval_dist_plot <- model_vital_df |>
   geom_histogram(bins = 30, 
                  fill = "steelblue", 
                  color = "white") +
-  labs(title = "Distribution of raw p-values",
+  labs(title = "Distribution of raw p-values from DEA",
     x = "Raw p-value",
-    y = "Number of genes") +
+    y = "Number of genes",
+    caption = "Source: GDC BEATAML1.0-COHORT (STAR-Counts)") +
   theme_minimal(base_size = 12)
 ```
 
