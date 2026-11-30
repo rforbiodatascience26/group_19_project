@@ -20,7 +20,6 @@ library("readr")
 
 ```{r}
 data_dir <- here("data")
-results_dir <- here("results")
 
 augment_df <- read_tsv(file = file.path(data_dir, 
                                         "03_dat_aug.tsv.gz"), 
@@ -156,7 +155,7 @@ volcano_plot
 
 ```{r}
 #| echo: false
-
+results_dir <- here("results")
 ggsave(file.path(results_dir, 
                  "06_eln_forest_plot.png"),
   plot = forest_plot,

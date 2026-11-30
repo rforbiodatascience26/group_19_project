@@ -21,7 +21,6 @@ library("readr")
 
 ```{r}
 data_dir <- here("data")
-results_dir <- here("results")
 
 describe_df <- read_tsv(file = file.path(data_dir, 
                                          "03_dat_aug.tsv.gz"), 
@@ -194,6 +193,7 @@ all(describe_df$tpm_unstranded == describe_df$tpm_estimate)
 
 ```{r}
 #| echo: false
+results_dir <- here("results")
 
 ggsave(file.path(results_dir, 
                  "03_vital_status_age_groups.png"), 
