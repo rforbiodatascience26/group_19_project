@@ -110,7 +110,7 @@ forest_plot <- model_vital_df |>
                     xmax = conf.high),
                 width = 0.2) +
   geom_point(size = 3) +
-  labs(title = "Differentially expressed genes associated with vital status in ALM patients",
+  labs(title = "Genes associated with vital status in ALM patients",
        subtitle = "15 genes with lowest q-value",
        x = expression(log[2] ~ "Fold Change (95% CI)"),
        y = NULL,
@@ -145,7 +145,7 @@ volcano_plot <- model_vital_df |>
                                 "TRUE" = "maroon"),
                      labels = c("FALSE" = "Not significant", 
                                 "TRUE" = "q-value < 0.05")) +
-  labs(title = "Differentially expressed genes associated with vital status in ALM patients",
+  labs(title = "Genes associated with vital status in ALM patients",
        subtitle = "Genes in red are significant after FDR adjustment",
        x = expression(log[2] ~ "Fold Change"),
        y = expression("-" ~ log[10] ~ "(q-value)"),
