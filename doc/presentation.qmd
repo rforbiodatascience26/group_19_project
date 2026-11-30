@@ -3,6 +3,7 @@ title: "Group 19"
 format:
   revealjs:
     embed-resources: true
+    theme: solar
     slide-number: true
     footer: "r4bds - group 19 - 2026"
 ---
@@ -15,6 +16,7 @@ Data is from Genomic Data Commons made available at National Cancer Institute
 
 - Reason behind selecting dataset
    - Wanted to emulate the data wrangling process that tidyverse excels at
+   - Not because it was suitable for later RNA-seq
 - What the dataset contains
 
 <!--# ---------------------------------------------------------------------- -->
@@ -29,7 +31,7 @@ Data is from Genomic Data Commons made available at National Cancer Institute
 
 ::: {.column width="50%"}
 - Directory structure with each sample in own directory
-- Idea of performing RNA-seq
+- In order to run RNA-seq later, we needed to combine the raw count matrices with the clinical meta data, through a third mapping frame.
 :::
 
 ::: {.column width="50%" style="font-size: 0.65em;"}
@@ -59,12 +61,11 @@ BEATAML1.0-COHORT/
 
 <!--# ---------------------------------------------------------------------- -->
 
-## Bullets
+## Initial Exploratory Analysis
 
-When you click the **Render** button a document will be generated that includes:
-
--   Content authored with markdown
--   Output from executable code
+- To surface varational structures in the datascape
+- Hierarchical clustering
+- PCA
 
 <!--# ---------------------------------------------------------------------- -->
 
@@ -72,13 +73,12 @@ When you click the **Render** button a document will be generated that includes:
 
 <!--# ---------------------------------------------------------------------- -->
 
-## Code
+## Differential Expression Analysis
 
-When you click the **Render** button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:
+- In order to demonstrate a statistical modelling workflow using e.g. purr for the functional application of each model to each gene and broom for extraction of statistics for model analysis and further visualization.
 
-```{r}
-1 + 1
-```
+![](../results/05_vital_volcano_plot.png){fig-alt="Volcano plot of"}
+
 
 <!--# ---------------------------------------------------------------------- -->
 
