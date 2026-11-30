@@ -28,10 +28,11 @@ Data is from Genomic Data Commons made available at National Cancer Institute
 :::: {.columns}
 
 ::: {.column width="50%"}
-
 - Directory structure with each sample in own directory
 - Idea of performing RNA-seq
+:::
 
+::: {.column width="50%" style="font-size: 0.65em;"}
 ```
 BEATAML1.0-COHORT/
 └── Transcriptome_Profiling/
@@ -48,13 +49,6 @@ BEATAML1.0-COHORT/
 
 77 directories, 75 files
 ```
-
-:::
-
-::: {.column width="50%"}
-
-![](images/03_key_plot_1.png){fig-align="center"}
-
 :::
 
 ::::
