@@ -60,9 +60,7 @@ clean_gtf <- raw_gtf |>
   mutate(attr = str_remove_all(attr,
                                '"'),
          gene_id = str_extract(attr,
-                               '(?<=gene_id )[^;]+'),
-         transcript_id = str_extract(attr,
-                                     '(?<=transcript_id )[^;]+'))
+                               '(?<=gene_id )[^;]+'))
 
 sample_map_clean <- sample_map_raw |> 
   select(sample_id = id, 
